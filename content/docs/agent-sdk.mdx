@@ -1,0 +1,64 @@
+## Install
+
+Add the package to your project. It uses the same logins as the CLI.
+
+```bash
+npm install @hieriestechcompany/hierieschat-cli
+```
+
+It is an ES module and needs Node.js 20.12 or newer.
+
+## Get one result
+
+`run()` waits for the task to finish and returns the final result event:
+
+```js
+import { run } from '@hieriestechcompany/hierieschat-cli';
+
+const { result } = await run({
+  prompt: 'Run the tests and fix failures',
+  cwd: '/path/to/project',
+});
+console.log(result);
+```
+
+## Follow along
+
+`query()` yields events as they happen:
+
+```js
+import { query } from '@hieriestechcompany/hierieschat-cli';
+
+for await (const event of query({
+  prompt: 'Find unused exports in src/',
+  cwd: '/path/to/project',
+  permissionMode: 'auto',
+  allowedTools: ['read_file', 'search'],
+  canUseTool: async (name, input) => name !== 'run_command',
+})) {
+  if (event.type === 'result') console.log(event.result);
+}
+```
+
+The events match those from [`--output-format stream-json`](/docs/print-mode-and-json).
+
+## Options
+
+| Option | What it does |
+|---|---|
+| `prompt` | The task |
+| `cwd` | The project folder. Defaults to the current one |
+| `model` | Such as `nvidia:moonshotai/kimi-k3.1-pro` |
+| `permissionMode` | `auto`, `manual`, `plan` or `ultracode` |
+| `allowedTools`, `disallowedTools` | Tools to allow or deny |
+| `canUseTool` | A function that approves or refuses a tool call |
+| `maxTurns` | Limit the number of steps |
+| `appendSystemPrompt` | Add instructions |
+| `continue`, `resume` | Continue the last conversation, or one by ID |
+| `signal` | An `AbortSignal` to stop the task |
+
+An action that would need approval is refused unless `allowedTools` or `canUseTool` allows it.
+
+## Other exports
+
+`providers()` lists providers and whether each has a key, never the key itself. `listModels(provider)` lists a provider's models.

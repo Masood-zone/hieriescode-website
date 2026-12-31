@@ -1,0 +1,56 @@
+## What a skill is
+
+A skill is a playbook that h-chat loads when a task matches it. More than 40 come with the CLI, including `code-review`, `debugging`, `testing`, `frontend-design` and `api-design`. See them all:
+
+```bash
+h-chat skills list
+```
+
+## Use one by name
+
+h-chat picks skills on its own. To ask for one, type its name as a command:
+
+```text
+/frontend-design build a pricing page
+```
+
+## Write your own
+
+Make a folder with a `SKILL.md` file. The description tells h-chat when to use it.
+
+```markdown
+---
+name: deploy-checklist
+description: Use when deploying or releasing this app.
+---
+1. Run the tests.
+2. Update the changelog.
+3. Ask before pushing the release tag.
+```
+
+`/skills new <name>` starts one for you.
+
+| Folder | For |
+|---|---|
+| `.hierieschat/skills/<name>/` | This project. These win over the rest |
+| `~/.hierieschat/skills/<name>/` | You, in every project |
+
+Skills in `.claude/skills` and `~/.claude/skills` are read too.
+
+## Install more
+
+Install skills from the [claude-code-templates](https://www.aitmpl.com) catalog by name:
+
+```bash
+h-chat skills add development/docker-expert,development/mcp-builder
+```
+
+Add `--project` to install them into this project only. Nothing in a skill runs during install.
+
+<Callout>A skill is a set of instructions for the agent. Read a skill from someone else before you install it.</Callout>
+
+## Turn skills off
+
+```json
+{ "skills": { "disabled": ["git-workflow"], "readClaudeDirs": false } }
+```

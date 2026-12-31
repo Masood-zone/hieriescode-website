@@ -1,0 +1,42 @@
+import type { Metadata, Viewport } from "next";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
+import { JsonLd } from "@/components/ui/json-ld";
+import { siteJsonLd } from "@/lib/seo";
+import { site } from "@/lib/site";
+import "./globals.css";
+
+const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], display: "swap" });
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
+const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"], display: "swap", preload: false });
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  applicationName: site.name,
+  title: { default: site.name, template: `%s | ${site.name}` },
+  description: site.description,
+  authors: [{ name: site.company }],
+  creator: site.company,
+  robots: site.indexable
+    ? { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } }
+    : { index: false, follow: false },
+};
+
+export const viewport: Viewport = { themeColor: "#fbf9f4", colorScheme: "light" };
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" data-scroll-behavior="smooth" className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}>
+      <body className="flex min-h-dvh flex-col font-sans">
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-control focus:bg-ink focus:px-4 focus:py-2 focus:text-label focus:text-ivory">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main-content" className="flex-1">{children}</main>
+        <Footer />
+        <JsonLd data={siteJsonLd} />
+      </body>
+    </html>
+  );
+}

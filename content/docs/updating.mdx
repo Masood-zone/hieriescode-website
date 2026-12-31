@@ -1,0 +1,33 @@
+## Update h-chat
+
+```bash
+h-chat update
+```
+
+Inside a session, type `/update`, then quit and start h-chat again. In the browser, use the **Update now** button when it appears.
+
+You can also reinstall it. Keep the `-g`:
+
+```bash
+npm install -g @hieriestechcompany/hierieschat-cli@latest
+```
+
+## What is kept
+
+Your logins, settings and conversations stay as they are.
+
+## Update notices
+
+h-chat looks for a new version at most every 12 hours and shows a line above the input when there is one. To turn that off, add this to your [settings](/docs/settings):
+
+```json
+{ "autoUpdateCheck": false }
+```
+
+## See what changed
+
+Read the [changelog](/changelog). To check the version you have:
+
+```bash
+h-chat --version
+```

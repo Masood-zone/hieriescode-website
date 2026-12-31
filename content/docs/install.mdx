@@ -1,0 +1,47 @@
+## Check Node.js
+
+You need Node.js 20.12 or newer. Check your version:
+
+```bash
+node -v
+```
+
+If the command is missing or the version is older, get the current release from [nodejs.org](https://nodejs.org).
+
+## Install h-chat
+
+Install it globally, so you can run it from any folder:
+
+<InstallTabs />
+
+Then check that it worked:
+
+```bash
+h-chat --version
+```
+
+`hieries` is another name for the same command.
+
+<Callout>Keep the `-g`. Without it, npm adds the package only to the folder you are in, and `h-chat` gives "command not found".</Callout>
+
+## If h-chat is not found
+
+1. Open a new terminal window, so it picks up the updated PATH.
+2. Run `npm prefix -g`. The `bin` folder inside that folder must be on your PATH. On Windows, it is the folder itself.
+
+### Permission error on macOS or Linux
+
+If npm reports `EACCES`, don't use `sudo`. Point npm at a folder you own, then install again:
+
+```bash
+mkdir -p ~/.npm-global && npm config set prefix ~/.npm-global
+echo 'export PATH="$HOME/.npm-global/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+npm install -g @hieriestechcompany/hierieschat-cli
+```
+
+If you use zsh, write to `~/.zshrc` instead of `~/.bashrc`. A Node version manager such as [nvm](https://github.com/nvm-sh/nvm) also avoids the problem.
+
+### pnpm can't find the global folder
+
+Run `pnpm setup` once, open a new terminal, and install again.

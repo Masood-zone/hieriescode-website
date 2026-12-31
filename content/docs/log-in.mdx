@@ -1,0 +1,34 @@
+## Get a free key
+
+h-chat uses NVIDIA NIM by default, and each person brings their own free key.
+
+1. Sign in at [build.nvidia.com](https://build.nvidia.com).
+2. Open any model page and choose **Get API Key**. Keys start with `nvapi-`.
+
+## Log in
+
+```bash
+h-chat login
+```
+
+Paste the key when asked. It shows as `***`. h-chat checks it with NVIDIA and saves it, so you only do this once.
+
+## Where your key is kept
+
+The key is saved in `~/.hierieschat/config.json`, readable only by you. It is never stored in your projects.
+
+## Other login commands
+
+| Command | What it does |
+|---|---|
+| `h-chat login <provider>` | Log in to another provider or a search service, such as `groq` or `tavily` |
+| `h-chat login nvidia-<name>` | Add an extra NVIDIA key |
+| `h-chat login --token <key>` | Log in without a prompt |
+| `h-chat whoami` | Show which providers you are logged in to |
+| `h-chat logout [provider]` | Forget one saved key, or all of them without a provider |
+
+<Callout>A key typed with `--token` can stay in your shell history. On your own computer, plain `h-chat login` is safer.</Callout>
+
+## On CI or in a container
+
+Set the key as an environment variable, such as `NVIDIA_API_KEY` or `GROQ_API_KEY`. An environment variable overrides the saved key.

@@ -1,0 +1,37 @@
+## When to use it
+
+Use Plan mode for bigger changes, when you want to agree on the approach before any file is touched. For a small edit, just ask.
+
+## Make a plan
+
+Start planning with a task:
+
+```text
+/plan add a login page
+```
+
+You can also press `Shift+Tab` until Plan mode is on, then describe the task.
+
+h-chat explores your project and may ask you questions. While it plans, file edits are refused, and only read-only commands such as `git status` or `ls` can run.
+
+## Approve or change it
+
+When the plan is ready, you choose what happens next:
+
+| Choice | What happens |
+|---|---|
+| **Yes, and auto-accept edits** | Switches to Auto and starts building |
+| **Yes, and manually approve edits** | Switches to Manual and asks at each step |
+| **No, keep planning** | You say what to change, and it revises the plan |
+
+## Find your plans
+
+Plans are saved in `~/.hierieschat/plans/`. `/plan show` prints the current one, and `/plan off` leaves Plan mode.
+
+## Use a different model for planning
+
+Set `planModel` in your [settings](/docs/settings) to use another model while Plan mode is on:
+
+```json
+{ "planModel": "nvidia:moonshotai/kimi-k3.1-pro" }
+```

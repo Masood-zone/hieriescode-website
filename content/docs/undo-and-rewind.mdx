@@ -1,0 +1,22 @@
+## Undo the last reply
+
+```text
+/undo
+```
+
+This puts back every file the last reply changed. Files it created are removed.
+
+## Rewind further
+
+`/rewind` lets you pick an earlier message and puts the files back to how they were before it. On an empty prompt, pressing `Esc` twice opens the same list.
+
+## If you edited a file too
+
+If you changed one of those files yourself since then, h-chat asks before it overwrites your changes. The model is told what was undone.
+
+## What it can't undo
+
+- **Shell commands.** Changes made by a command, such as deleting files or running a migration, are not recorded.
+- **Earlier sessions.** Checkpoints last while h-chat is running. They are gone after you close it, even if you resume the conversation.
+
+<Callout>Use git as your safety net. Commit before a big task, and you can always return to that point.</Callout>

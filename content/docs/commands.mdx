@@ -1,0 +1,48 @@
+## Start and continue
+
+| Command | What it does |
+|---|---|
+| `h-chat` | Start a new conversation in this folder |
+| `h-chat "fix the failing test"` | Start with a first prompt |
+| `h-chat -c` | Continue the most recent conversation here |
+| `h-chat resume` | List saved conversations and pick one |
+| `h-chat resume <id>` | Continue one by its ID; the last 6 characters are enough |
+| `h-chat sessions` | List saved conversations with their IDs |
+| `h-chat --mode manual` | Start in a [permission mode](/docs/permission-modes) |
+| `h-chat -m <provider>:<model>` | Start with a particular model |
+
+## h-chat web
+
+HieriesCode in the browser comes with the CLI. It is the same agent, with the same keys, settings and conversations.
+
+| Command | What it does |
+|---|---|
+| `h-chat web` | Start HieriesCode for this folder and open it in your browser |
+| `h-chat web --port 5000` | Use another port. The default is 4517 |
+| `h-chat web --no-open` | Print the link instead of opening the browser |
+
+It listens on your own computer only. The link carries a one-time token and can run commands on your computer, so keep it private. Press `Ctrl+C` in the terminal to stop it.
+
+<Callout>`h-chat web` is not the hosted [H-chat](/chat) website. That is a separate product and cannot see your project.</Callout>
+
+## Accounts and models
+
+| Command | What it does |
+|---|---|
+| `h-chat login` | Log in to NVIDIA NIM |
+| `h-chat whoami` | Show which providers you are logged in to |
+| `h-chat logout [provider]` | Forget a saved key |
+| `h-chat providers` | Show providers and whether you are logged in |
+| `h-chat models [provider] [filter]` | List a provider's models |
+| `h-chat keys` | Show your NVIDIA keys and their use this minute |
+
+## Skills and updates
+
+| Command | What it does |
+|---|---|
+| `h-chat skills list` | Show installed skills |
+| `h-chat skills add <list>` | Install skills |
+| `h-chat skills remove <name>` | Remove a skill |
+| `h-chat update` | Update to the newest version |
+| `h-chat --help` | Show all options |
+| `h-chat --version` | Show the version |

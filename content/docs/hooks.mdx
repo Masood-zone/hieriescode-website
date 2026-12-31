@@ -1,0 +1,39 @@
+## What hooks do
+
+A hook runs a command of yours at a set moment. Use one to format files after an edit, or to block a command you never want to run.
+
+## Add a hook
+
+Put hooks in your [settings](/docs/settings):
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "run_command|Bash", "command": "node scripts/check-command.js" }
+    ],
+    "PostToolUse": [
+      { "matcher": "write_file|edit_file", "command": "npx prettier --write ." }
+    ],
+    "SessionStart": [{ "command": "git status --short" }]
+  }
+}
+```
+
+`matcher` names the tools the hook applies to. `/hooks` lists the hooks in effect.
+
+## Events
+
+| Event | When it runs |
+|---|---|
+| `SessionStart` | A session starts. What the hook prints is added to the context |
+| `UserPromptSubmit` | You send a message. What the hook prints is added to the context |
+| `PreToolUse` | Before a tool runs |
+| `PostToolUse` | After a tool runs |
+| `Stop` | A reply ends |
+
+## Block an action
+
+Each hook gets the event as JSON on standard input. If it exits with code `2`, the action is blocked, and what it wrote to standard error is passed to the model.
+
+<Callout type="warning">Hooks run with your account's rights. Read the project settings of a repository you don't know before you start h-chat in it.</Callout>

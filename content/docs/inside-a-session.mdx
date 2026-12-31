@@ -1,0 +1,46 @@
+## Slash commands
+
+| Command | What it does |
+|---|---|
+| `/help` | Show all commands and shortcuts |
+| `/plan [task]` | Turn on [Plan mode](/docs/plan-mode) and start planning |
+| `/mode [name]` | Switch permission mode |
+| `/undo` | Put back every file the last reply edited |
+| `/rewind` | Pick an earlier message and restore the files to that point |
+| `/model [name]` | Pick or switch the model |
+| `/compact [focus]` | Summarize the conversation to free up context |
+| `/btw <question>` | Ask a side question that stays out of the conversation |
+| `/status` | Show the model, context used and requests this minute |
+| `/resume [id]` | Switch to an earlier conversation |
+| `/clear` | Start a new conversation. The old one stays saved |
+| `/config` | Show the settings in effect |
+
+## Keyboard shortcuts
+
+<Keys items={[["Cycle modes", "Shift+Tab"], ["Interrupt", "Esc"], ["Mention a file", "@"], ["Paste an image", "Alt+V"], ["Toggle sidebar", "Ctrl+B"], ["New line", "Shift+Enter"], ["Rewind (empty prompt)", "Esc Esc"], ["Quit", "Ctrl+C twice"]]} />
+
+If `Shift+Enter` sends your message instead, use `Ctrl+J`, or run `/terminal-setup`.
+
+## Mention files
+
+Type `@` to list files and folders, then press Tab or Enter to insert one. To point at certain lines, add a range:
+
+```text
+explain @src/app.js#L10-40
+```
+
+## Attach images and documents
+
+Drag a file into the terminal or paste its path. Images are sent as pictures. PDF, Word, Excel, PowerPoint and zip files are read as text. `Alt+V` attaches an image from your clipboard, such as a screenshot.
+
+## Type while it works
+
+Press Enter to queue a message while a reply is running. Queued messages are sent when the reply finishes. `Esc` interrupts the reply.
+
+## Full screen or inline
+
+h-chat opens full screen. If you prefer normal scrollback, start it with:
+
+```bash
+h-chat --inline
+```

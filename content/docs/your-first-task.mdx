@@ -1,0 +1,48 @@
+## Open your project
+
+Run h-chat inside the folder you want to work on. In normal modes, its file tools only work inside that folder.
+
+```bash
+cd my-project
+h-chat
+```
+
+<Callout>Commit your work to git first. It gives you a clean way back whatever happens.</Callout>
+
+## Ask for something
+
+Type what you want in plain language and press Enter:
+
+```text
+add a dark-mode toggle to index.html
+```
+
+Small, specific requests work best while you are getting to know it. To point at a file, type `@` and choose it from the list.
+
+## Answer the prompts
+
+h-chat starts in Auto mode. It reads and edits project files on its own, and stops to ask before a risky command. At each prompt you can choose:
+
+- **Yes**, this once
+- **Yes for the rest of this session**
+- **No**, and tell it what to do instead
+
+To approve every action, press `Shift+Tab` until you see Manual. See [permission modes](/docs/permission-modes).
+
+## Check the result
+
+After it changes files, h-chat runs a check that fits them, such as your tests or a type-check, and tries to fix what fails. Read the diff yourself too.
+
+If you don't like the result, put the files back:
+
+```text
+/undo
+```
+
+## Carry on later
+
+Your conversation is saved as you go. Press `Ctrl+C` twice to quit, then continue any time from the same folder:
+
+```bash
+h-chat -c
+```

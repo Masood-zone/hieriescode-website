@@ -1,0 +1,38 @@
+## Set a default mode
+
+To start every session in Manual, add this to `~/.hierieschat/settings.json`:
+
+```json
+{ "permissions": { "mode": "manual" } }
+```
+
+A team can set a default for a project in `.hierieschat/settings.json`. See [permission modes](/docs/permission-modes) for what each one does.
+
+## Allow or deny a tool
+
+```json
+{
+  "permissions": {
+    "allow": ["read_file", "web_fetch"],
+    "deny": ["run_command"]
+  }
+}
+```
+
+Tools on the `allow` list don't ask. Tools on the `deny` list never run.
+
+## Tool names
+
+| Tool | What it does |
+|---|---|
+| `read_file`, `list_dir`, `search` | Read and search your project |
+| `write_file`, `append_file`, `edit_file`, `move_file` | Change files |
+| `run_command` | Run a shell command |
+| `web_search`, `web_fetch` | Search the web and read pages |
+| `render_page` | Open a page in a browser and take screenshots |
+
+<Callout type="warning">Allowing `run_command` lets every command run without asking, including risky ones. To check commands one by one, use a [hook](/docs/hooks).</Callout>
+
+## For one session
+
+At a prompt, choose **yes for the rest of this session** to stop being asked about that kind of action until you quit.

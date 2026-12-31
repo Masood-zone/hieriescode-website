@@ -1,0 +1,33 @@
+## Continue where you left off
+
+Every conversation is saved as you go. To continue the most recent one in this folder:
+
+```bash
+h-chat -c
+```
+
+If a task was interrupted, type `continue`.
+
+## Pick an older one
+
+```bash
+h-chat resume
+```
+
+Choose from the list with the arrow keys. If you know the ID, the last 6 characters are enough:
+
+```bash
+h-chat resume 4f2a9c
+```
+
+`h-chat sessions` lists saved conversations with their IDs. Inside a session, `/resume` switches to another one and `/id` shows the current ID.
+
+## Where they are kept
+
+Conversations are saved on your computer in `~/.hierieschat/sessions/`, grouped by project folder. The 30 most recent for each folder are kept.
+
+<Callout>Saved conversations include the contents of files the agent read. Treat that folder as you treat your source code.</Callout>
+
+## Terminal and browser share them
+
+`h-chat web` uses the same saved conversations, so you can start a task in the terminal and continue it in the browser.

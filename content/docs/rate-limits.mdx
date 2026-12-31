@@ -1,0 +1,37 @@
+## The free limit
+
+NVIDIA's free tier allows 40 requests a minute for each key. Every step the agent takes is one request, so a long task uses many.
+
+## How h-chat stays under it
+
+All requests on a key share one queue. When the minute is full, requests wait and go out one at a time as room frees up. The count is shared between every h-chat window on your computer, including `h-chat web`.
+
+Your own conversation goes first. Helper agents leave a few requests free each minute, so the conversation you are watching keeps moving.
+
+If the server still asks to wait, h-chat waits as long as it says and tries again.
+
+## See your usage
+
+`/status` shows the requests used this minute. `/agents` shows who made them. In the browser, look at the side panel.
+
+## Use more than one key
+
+If you have another NVIDIA key, log in with a name for it:
+
+```bash
+h-chat login nvidia-work
+```
+
+First check that the two keys have separate limits. This sends about 42 small requests:
+
+```bash
+h-chat keys test nvidia nvidia-work
+```
+
+Then let helper agents share both keys, in `.hierieschat/settings.local.json`:
+
+```json
+{ "keyPool": ["nvidia", "nvidia-work"] }
+```
+
+<Callout type="warning">Keys from one NVIDIA account may share a limit. Before you use keys from several accounts to get more requests, check that NVIDIA's terms allow it.</Callout>

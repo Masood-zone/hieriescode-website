@@ -1,0 +1,39 @@
+## In a session
+
+`/model` opens a list to pick from. You can also name the model:
+
+```text
+/model nvidia:moonshotai/kimi-k3.1-pro
+```
+
+Your choice is saved as the default. To browse what a provider offers, use `/models`:
+
+```text
+/models nvidia llama
+```
+
+## For one run
+
+```bash
+h-chat -m nvidia:z-ai/glm-5.3-flash
+```
+
+## Set a default
+
+Put `model` in your [settings](/docs/settings), or set the `HIERIES_MODEL` environment variable. The default is `qwen/qwen4-35b-a3b` on NVIDIA NIM.
+
+## Different models for different work
+
+| Setting | Used for |
+|---|---|
+| `planModel` | Plan mode |
+| `auxModel` | Conversation summaries, and helper agents unless they have their own |
+| `cavalryModel` | Helper agents that lead large objectives |
+| `infantryModel` | Helper agents that carry out single tasks |
+| `visionModel` | Describing images for models that can't read them |
+
+Any you leave out use your main model, except `visionModel`, which defaults to an NVIDIA vision model when you have an NVIDIA key.
+
+## How hard it thinks
+
+For models with an effort setting, use `/effort low`, `/effort medium` or `/effort high`. `/effort off` returns to the model's default. `/think` shows or hides the model's reasoning.

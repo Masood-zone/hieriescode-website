@@ -1,0 +1,37 @@
+h-chat runs in your editor's own terminal. The setup files come with the package. Find them with:
+
+```bash
+npm root -g
+```
+
+Then open `@hieriestechcompany/hierieschat-cli/integrations` inside that folder.
+
+## VS Code
+
+1. Copy `vscode/tasks.json` into your project's `.vscode` folder, or merge its `tasks` into the file you have.
+2. Open **Preferences: Open Keyboard Shortcuts (JSON)** and add the entries from `vscode/keybindings.json`.
+
+| Keys | What they do |
+|---|---|
+| `Ctrl+Esc` (`Cmd+Esc` on macOS) | Open h-chat in a terminal panel |
+| `Ctrl+Shift+Esc` (`Cmd+Shift+Esc` on macOS) | Continue the last conversation |
+| `Shift+Enter` in the terminal | Start a new line in your message |
+
+To have the task in every project, add it to your user tasks instead: **Terminal**, **Configure Tasks**, **Open User Tasks**.
+
+<Callout>On Windows, `Ctrl+Shift+Esc` normally opens Task Manager. If it does, choose other keys for that shortcut.</Callout>
+
+## JetBrains
+
+This works in IntelliJ IDEA, WebStorm, PyCharm and the other JetBrains IDEs.
+
+1. Copy `jetbrains/HieriesChat.run.xml` into your project's `.run` folder. Create the folder if needed.
+2. Choose **HieriesChat** in the run configurations list and press Run.
+
+On Windows, if the IDE can't find `h-chat`, change the script text to `h-chat.cmd`.
+
+You can also open the IDE's terminal and type `h-chat`.
+
+## Any other editor
+
+If your editor has a terminal, run `h-chat` in it. Type `@path/to/file#L10-40` to point at the lines you are working on.

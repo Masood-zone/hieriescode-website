@@ -1,0 +1,91 @@
+"use client";
+
+import { Menu, X } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { ButtonLink } from "@/components/ui/button-link";
+import { GithubIcon, Wordmark } from "@/components/ui/icons";
+import { links } from "@/lib/site";
+
+const nav = [
+  { href: "/features", label: "Features" },
+  { href: "/cli", label: "CLI" },
+  { href: "/chat", label: "H-chat" },
+  { href: "/desktop", label: "Desktop" },
+  { href: "/docs", label: "Docs" },
+  { href: "/safety", label: "Safety" },
+  { href: "/faq", label: "FAQ" },
+];
+
+export function Header() {
+  const pathname = usePathname();
+  // The menu belongs to the page it was opened on, so following a link closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const [scrolled, setScrolled] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpenOn(null);
+      toggle.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const current = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined);
+
+  return (
+    <header className={`sticky top-0 z-40 border-b bg-background transition-colors ${scrolled || open ? "border-line" : "border-transparent"}`}>
+      <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between gap-6 px-6">
+        <Link href="/" aria-label="HieriesCode home" className="flex"><Wordmark /></Link>
+        <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
+          {nav.map((n) => (
+            <Link key={n.href} href={n.href} aria-current={current(n.href)} className="py-2 text-label font-medium text-muted hover:text-ink aria-[current=page]:text-ink">
+              {n.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="hidden items-center gap-4 lg:flex">
+          <a href={links.github} aria-label="HieriesCode on GitHub" rel="noopener" className="flex size-10 items-center justify-center rounded-control text-muted hover:bg-surface-alt hover:text-ink">
+            <GithubIcon />
+          </a>
+          <ButtonLink href="/docs/install" size="sm">Install free</ButtonLink>
+        </div>
+        <button
+          ref={toggle}
+          type="button"
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpenOn(open ? null : pathname)}
+          className="flex size-11 items-center justify-center rounded-control border border-line bg-surface hover:border-gold lg:hidden"
+        >
+          {open ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
+        </button>
+      </div>
+      <div id="mobile-nav" hidden={!open} className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-line px-6 py-4 lg:hidden">
+        <nav aria-label="Mobile" className="flex flex-col">
+          {nav.map((n) => (
+            <Link key={n.href} href={n.href} aria-current={current(n.href)} className="py-3 text-body aria-[current=page]:font-semibold">{n.label}</Link>
+          ))}
+        </nav>
+        <div className="mt-3 flex items-center justify-between border-t border-line pt-4">
+          <a href={links.github} rel="noopener" className="inline-flex min-h-11 items-center gap-2 text-label font-medium text-muted"><GithubIcon size={18} /> GitHub</a>
+          <ButtonLink href="/docs/install">Install free</ButtonLink>
+        </div>
+      </div>
+    </header>
+  );
+}

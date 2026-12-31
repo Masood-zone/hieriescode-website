@@ -1,0 +1,33 @@
+## Mode comparison
+
+<ModeTable />
+
+In Auto mode, a command runs on its own only if every part of it is on a known safe list and nothing in it looks destructive. Anything h-chat doesn't recognize asks first. In UltraCode, file access is not limited to your project.
+
+## Starting in a specific mode
+
+Pass the mode when you start h-chat:
+
+```bash
+h-chat --mode manual
+```
+
+The names are `auto`, `manual`, `plan` and `ultracode`.
+
+## Switching during a session
+
+Press `Shift+Tab` to cycle through Auto, Manual and Plan, or use `/mode`:
+
+```text
+/mode manual
+```
+
+`/mode` also saves your choice as the default, except for Plan, which is for one task at a time.
+
+<Callout>Use `/plan` in any session to explore read-only and review a plan before files are edited.</Callout>
+
+## UltraCode
+
+UltraCode is not part of the `Shift+Tab` cycle. You can only turn it on with `/mode ultracode`, which makes you type `yes`, or with `--mode ultracode`.
+
+<Callout type="warning">UltraCode turns the safety guards off. Nothing asks, any path on disk is allowed, and so are `.env` files. Use it only in a folder you can afford to lose.</Callout>

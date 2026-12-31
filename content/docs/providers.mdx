@@ -1,0 +1,46 @@
+## Supported providers
+
+| Provider | Log in with | Example model |
+|---|---|---|
+| NVIDIA NIM (default) | `h-chat login` | `nvidia:qwen/qwen4-35b-a3b` |
+| OpenAI | `h-chat login openai` | `openai:<model>` |
+| Anthropic | `h-chat login anthropic` | `anthropic:claude-sonnet-5-5` |
+| OpenRouter | `h-chat login openrouter` | `openrouter:<model>` |
+| Groq | `h-chat login groq` | `groq:<model>` |
+| Together | `h-chat login together` | `together:<model>` |
+| DeepSeek | `h-chat login deepseek` | `deepseek` |
+| Mistral | `h-chat login mistral` | `mistral:<model>` |
+| Gemini | `h-chat login gemini` | `gemini:<model>` |
+| Ollama, LM Studio | No login needed | `ollama:llama3:8b` |
+
+The model must support tool calling. `/model` warns you if it doesn't.
+
+## Use another provider
+
+Log in, look at its models, and start with one:
+
+```bash
+h-chat login groq
+h-chat models groq
+h-chat -m groq:<model>
+```
+
+`h-chat providers` shows where you are logged in.
+
+## Run a local model
+
+Start Ollama or LM Studio, then pick one of its models:
+
+```bash
+h-chat -m ollama:llama3:8b
+```
+
+Requests to a local model stay on your computer.
+
+## Web search
+
+Web search uses Brave or Tavily if you are logged in to one. Otherwise it uses DuckDuckGo, which often rejects automated requests.
+
+```bash
+h-chat login tavily
+```

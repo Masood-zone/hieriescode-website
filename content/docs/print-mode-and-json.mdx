@@ -1,0 +1,55 @@
+## Print one answer
+
+`-p` answers once, prints the result and exits:
+
+```bash
+h-chat -p "summarize src/api.js"
+```
+
+## Pipe text in
+
+Piped input is added to your prompt:
+
+```bash
+git diff | h-chat -p "summarize these changes"
+```
+
+```bash
+cat error.log | h-chat -p "why does this fail?"
+```
+
+## Get JSON
+
+```bash
+h-chat -p --output-format json "list the TODOs"
+```
+
+| Format | What you get |
+|---|---|
+| `json` | One object with the result, session ID and usage |
+| `stream-json` | One JSON event per line, as things happen |
+
+## Permissions in scripts
+
+Nobody can answer a prompt in print mode, so anything that would ask is refused. In Auto, that is only risky commands. In Manual, it is every action.
+
+To allow a tool, name it:
+
+```bash
+h-chat -p --allowedTools "run_command" "run the tests and fix failures"
+```
+
+<Callout type="warning">This lets it run any command without asking. Do this only in a container or a CI job you can throw away.</Callout>
+
+## Useful options
+
+| Option | What it does |
+|---|---|
+| `-c -p` | Continue the last conversation |
+| `-r <id>` | Continue a particular conversation |
+| `-m <model>` | Use a particular model |
+| `--mode plan` | Print a plan and change nothing |
+| `--max-turns <n>` | Limit the number of steps |
+| `--append-system-prompt <text>` | Add instructions |
+
+On CI, set your key as an environment variable such as `NVIDIA_API_KEY`.

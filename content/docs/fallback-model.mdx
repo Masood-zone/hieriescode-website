@@ -1,0 +1,32 @@
+## Set a backup
+
+Add `fallbackModel` to your [settings](/docs/settings):
+
+```json
+{ "fallbackModel": "nvidia:z-ai/glm-5.3-flash" }
+```
+
+There is no fallback model until you set one.
+
+## When it is used
+
+h-chat switches to the backup when the main model:
+
+- is busy or rate limited (errors 429 and 503)
+- is down or can't be reached
+- stops sending a reply partway through
+- refuses your key
+
+It uses the backup for the rest of that task, then goes back to your main model on your next message.
+
+## Choosing one
+
+A backup on a different provider also covers you when the whole provider is down. You need to be logged in to that provider.
+
+## If an NVIDIA key is refused
+
+If one NVIDIA key is refused for a model, h-chat tries your other NVIDIA keys first. To turn that off:
+
+```json
+{ "keyFailover": false }
+```

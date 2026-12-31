@@ -1,0 +1,47 @@
+## Settings files
+
+| File | For |
+|---|---|
+| `~/.hierieschat/settings.json` | You, in every project |
+| `.hierieschat/settings.json` | Everyone on a project. Commit it |
+| `.hierieschat/settings.local.json` | You, in one project |
+
+Later files in this list win. `/config` shows the settings in effect.
+
+## Example
+
+```json
+{
+  "model": "nvidia:qwen/qwen4-35b-a3b",
+  "fallbackModel": "nvidia:z-ai/glm-5.3-flash",
+  "verifyCommand": "pnpm test",
+  "permissions": { "mode": "manual" }
+}
+```
+
+## Common settings
+
+| Setting | What it does | Default |
+|---|---|---|
+| `model` | The main model | `qwen/qwen4-35b-a3b` |
+| `fallbackModel` | [Backup](/docs/fallback-model) when the main model fails | None |
+| `planModel` | Model for Plan mode | The main model |
+| `verifyCommand` | Check to run after edits. `false` turns checking off | Picked for each change |
+| `selfReview` | Review its own work before finishing | On |
+| `autoCompact` | Summarize long conversations at 80% of the context | On |
+| `autoThinking` | Skip long thinking on quick edits | On |
+| `tui` | Full-screen view. `false` keeps normal scrollback | On |
+| `autoUpdateCheck` | Look for new versions | On |
+| `maxTurns` | Limit the steps in one task | No limit |
+
+## Project notes
+
+`/init` writes a `HIERIES.md` file that describes your project, and h-chat reads it in each session. If there isn't one, it reads `AGENTS.md` or `CLAUDE.md`. Add a note with `/memory add`.
+
+## Themes
+
+`/theme` changes the terminal colors. Choose from dark, light, halo, halo-light, ocean, forest, purple, high-contrast and mono.
+
+## Move the data folder
+
+h-chat keeps everything in `~/.hierieschat`. To use another folder, set the `HIERIES_CONFIG_DIR` environment variable.
