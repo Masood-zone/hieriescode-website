@@ -1,5 +1,7 @@
-import { ArrowLeftRight, BookOpen, Check, Code, Cpu, CreditCard, EyeOff, Folder, Globe, KeyRound, ListChecks, Lock, Monitor, ShieldCheck, SquareTerminal, Undo2 } from "lucide-react";
-import { FinalCta, OpenSourceBand, Split, StatusChip } from "@/components/marketing/blocks";
+import { ArrowLeftRight, BookOpen, Check, Code, Cpu, MessagesSquare, EyeOff, Folder, Globe, KeyRound, ListChecks, Lock, Monitor, ShieldCheck, SquareTerminal, Undo2 } from "lucide-react";
+import { HeroVisual } from "@/components/motion/hero-visual";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { FinalCta, Split, StatusChip } from "@/components/marketing/blocks";
 import { topFaq } from "@/components/marketing/faq-items";
 import { ArrowLink, ButtonLink } from "@/components/ui/button-link";
 import { Cmd, CommandBlock, InlineCommand, Out, Terminal } from "@/components/ui/command";
@@ -9,16 +11,11 @@ import { WindowFrame } from "@/components/ui/window-frame";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { install, links } from "@/lib/site";
-import appHome from "@/public/screenshots/app-home.png";
-import changes from "@/public/screenshots/changes.png";
-import permission from "@/public/screenshots/permission.png";
-import plan from "@/public/screenshots/plan.png";
-import session from "@/public/screenshots/session.png";
 
 export const metadata = pageMetadata(routes.home);
 
 const problems = [
-  { icon: CreditCard, title: "Paid by the month", text: "Many agents need a subscription. HieriesCode is free and runs on NVIDIA's free model tier with your own key." },
+  { icon: MessagesSquare, title: "Advice you have to apply", text: "A chat window tells you what to change. HieriesCode makes the edit, runs your checks and tells you what it did." },
   { icon: ShieldCheck, title: "Changes you didn't ask for", text: "HieriesCode asks before risky commands, keeps your .env files out of reach, and can undo any reply's edits." },
   { icon: ArrowLeftRight, title: "Locked to one model", text: "Switch between NVIDIA, OpenAI, Anthropic, Groq, Gemini, local Ollama models and more with one command." },
 ];
@@ -31,7 +28,7 @@ const ways = [
 
 const steps = [
   { title: "Install it", text: "One npm command, on Windows, macOS or Linux.", command: install.npm },
-  { title: "Log in once", text: "Get a free key at build.nvidia.com and paste it. It is saved only on your machine.", command: "h-chat login" },
+  { title: "Log in once", text: "Get a key at build.nvidia.com and paste it. It is saved only on your machine.", command: "h-chat login" },
   { title: "Ask in plain language", text: "Open your project folder and say what you want.", command: 'h-chat "add a dark-mode toggle to index.html"' },
 ];
 
@@ -57,11 +54,10 @@ export default function HomePage() {
       <section className="overflow-x-clip py-16 lg:py-[120px]">
         <Container>
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="flex min-w-0 flex-col items-start gap-6 lg:col-span-5">
-              <span className="rounded-full border border-line bg-gold-tint px-3 py-1 text-label font-medium">Free and open source · MIT</span>
+            <div className="flex min-w-0 animate-float-in flex-col items-start gap-6 lg:col-span-5">
               <h1 className="font-display text-display-sm font-bold text-balance lg:text-display">An AI coding agent that asks before it acts.</h1>
               <p className="text-lead text-pretty text-muted">
-                HieriesCode reads your project, edits files, runs commands and searches the web, from your terminal or your browser. It runs on free NVIDIA models with your own key. It asks before risky commands, and you can undo any reply&apos;s edits.
+                HieriesCode reads your project, edits files, runs commands and searches the web, from your terminal or your browser. It runs on NVIDIA models with your own key, or on the provider you choose. It asks before risky commands, and you can undo any reply&apos;s edits.
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <ButtonLink href="/docs/install">Install the CLI</ButtonLink>
@@ -72,17 +68,13 @@ export default function HomePage() {
                 <p className="text-label font-medium text-muted">Needs Node.js 20.12 or newer.</p>
               </div>
             </div>
-            <div className="relative min-w-0 py-4 lg:col-span-7 lg:pl-6">
-              <div className="hero-glow pointer-events-none absolute inset-0 lg:-inset-8" aria-hidden="true" />
-              <div className="relative animate-float-in">
-                <WindowFrame src={session} title="HieriesCode" priority className="shadow-lg" alt="HieriesCode working on a login rate limiter, with a task checklist and the files it has read." />
-              </div>
-              <div className="mt-4 flex flex-wrap gap-2 sm:mt-0">
-                <StatusChip dot="success" className="animate-float-in [animation-delay:150ms] sm:absolute sm:-top-2 sm:right-4 sm:shadow-md lg:-right-3">Edited src/app.js +12 −3</StatusChip>
-                <StatusChip dot="gold" className="animate-float-in [animation-delay:300ms] sm:absolute sm:top-1/2 sm:-left-2 sm:shadow-md lg:-left-6">Asked before running git push</StatusChip>
-                <StatusChip dot="plan" className="animate-float-in [animation-delay:450ms] sm:absolute sm:right-8 sm:-bottom-2 sm:shadow-md">Plan approved</StatusChip>
-              </div>
-            </div>
+            <HeroVisual labels={[
+              <StatusChip key="edit" dot="success" className="sm:shadow-md">Edited src/app.js +12 −3</StatusChip>,
+              <StatusChip key="ask" dot="gold" className="sm:shadow-md">Asked before running git push</StatusChip>,
+              <StatusChip key="plan" dot="plan" className="sm:shadow-md">Plan approved</StatusChip>,
+            ]}>
+              <WindowFrame src="session" title="HieriesCode" priority className="shadow-lg" alt="HieriesCode working on a login rate limiter, with a task checklist and the files it has read." />
+            </HeroVisual>
           </div>
           <p className="mt-16 border-t border-line pt-6 text-center text-label font-medium text-pretty text-muted">
             Works with NVIDIA NIM · OpenAI · Anthropic · OpenRouter · Groq · Gemini · DeepSeek · Mistral · Ollama
@@ -92,14 +84,14 @@ export default function HomePage() {
 
       <Section tone="ivory">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
-          <div className="flex flex-col items-start gap-4">
+          <Reveal className="flex flex-col items-start gap-4">
             <Eyebrow>New to coding agents?</Eyebrow>
             <h2 className="font-display text-headline-sm font-bold lg:text-headline">What&apos;s a coding agent?</h2>
             <p className="text-lead text-pretty text-muted">
               A chat assistant tells you what to change. A coding agent makes the change: it opens the files, edits them, runs your tests and shows you what it did. You stay in charge of what it is allowed to do.
             </p>
-          </div>
-          <div className="grid grid-cols-1 gap-6 rounded-lg border border-line bg-surface p-6 sm:grid-cols-2 lg:p-8">
+          </Reveal>
+          <Reveal effect="zoom" className="grid grid-cols-1 gap-6 rounded-lg border border-line bg-surface p-6 sm:grid-cols-2 lg:p-8">
             <div className="border-b border-line pb-4 sm:border-r sm:border-b-0 sm:pr-6 sm:pb-0">
               <h3 className="mb-4 font-display text-title font-semibold text-muted">Chat assistant</h3>
               <ul className="flex flex-col gap-2 text-body text-muted">
@@ -116,86 +108,86 @@ export default function HomePage() {
                 ))}
               </ul>
             </div>
-          </div>
+          </Reveal>
         </div>
       </Section>
 
       <Section>
-        <SectionHeading eyebrow="Why HieriesCode" title="Good coding agents are expensive or hard to trust." />
-        <div className="grid gap-6 md:grid-cols-3">
+        <SectionHeading eyebrow="Why HieriesCode" title="Most coding tools leave you with the work or the worry." />
+        <RevealGroup className="grid gap-6 md:grid-cols-3">
           {problems.map((p) => (
-            <article key={p.title} className={`${cardClass} flex flex-col gap-4`}>
+            <RevealItem key={p.title} className="flex *:w-full"><article className={`${cardClass} flex flex-col gap-4`}>
               <IconTile icon={p.icon} />
               <h3 className="font-display text-title font-semibold">{p.title}</h3>
               <p className="text-body text-pretty text-muted">{p.text}</p>
-            </article>
+            </article></RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </Section>
 
       <Section id="ways-to-use" tone="ivory" className="defer-paint">
         <SectionHeading eyebrow="Three ways to use it" title="Pick where you work." />
-        <div className="grid gap-6 lg:grid-cols-3">
+        <RevealGroup className="grid gap-6 lg:grid-cols-3">
           {ways.map((w) => (
-            <article key={w.title} className={`${cardClass} flex flex-col gap-4`}>
+            <RevealItem key={w.title} className="flex *:w-full"><article className={`${cardClass} flex flex-col gap-4`}>
               <div className="flex items-center justify-between"><IconTile icon={w.icon} /><Pill>{w.badge}</Pill></div>
               <h3 className="font-display text-title font-semibold">{w.title}</h3>
               <p className="text-body text-pretty text-muted">{w.text}</p>
               <ArrowLink href={w.href} className="mt-auto pt-2">{w.link}</ArrowLink>
-            </article>
+            </article></RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </Section>
 
       <Section id="how-it-works" className="defer-paint">
         <SectionHeading eyebrow="How it works" title="Three steps, then just ask." />
         <div className="relative">
-          <div className="absolute top-6 right-1/3 left-6 hidden h-px bg-gold/40 lg:block" aria-hidden="true" />
-          <ol className="grid gap-8 lg:grid-cols-3">
+          <Reveal effect="line" className="absolute top-6 right-1/3 left-6 hidden h-px origin-left bg-gold/40 lg:block" />
+          <RevealGroup as="ol" className="grid gap-8 lg:grid-cols-3">
             {steps.map((s, i) => (
-              <li key={s.title} className="relative flex min-w-0 flex-col items-start gap-4">
+              <RevealItem as="li" key={s.title} className="relative flex min-w-0 flex-col items-start gap-4">
                 <span className="flex size-12 items-center justify-center rounded-full border border-gold bg-surface font-display text-title font-semibold text-gold-text" aria-hidden="true">{i + 1}</span>
                 <h3 className="font-display text-title font-semibold">{s.title}</h3>
                 <p className="text-body text-pretty text-muted">{s.text}</p>
                 <InlineCommand command={s.command} />
-              </li>
+              </RevealItem>
             ))}
-          </ol>
+          </RevealGroup>
         </div>
         <ArrowLink href="/docs/install" className="mt-10">Read the getting-started guide</ArrowLink>
       </Section>
 
       <Section id="features" tone="ivory" className="defer-paint">
         <SectionHeading eyebrow="Features" title="Everything you need to hand off real work." />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <RevealGroup className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
-            <article key={f.title} className={`${cardClass} flex flex-col gap-4`}>
+            <RevealItem key={f.title} className="flex *:w-full"><article className={`${cardClass} flex flex-col gap-4`}>
               <IconTile icon={f.icon} />
               <h3 className="font-display text-title font-semibold">{f.title}</h3>
               <p className="text-body text-pretty text-muted">{f.text}</p>
               <ArrowLink href={f.href} className="mt-auto pt-2">{f.link}</ArrowLink>
-            </article>
+            </article></RevealItem>
           ))}
-        </div>
+        </RevealGroup>
         <ArrowLink href="/features" className="mt-10">See all features</ArrowLink>
       </Section>
 
       <section className="defer-paint py-16 lg:py-[120px]">
         <Container className="flex flex-col gap-20 lg:gap-28">
-          <div className="reveal">
-            <Split eyebrow="Stay in control" title="It asks. You decide." media={<WindowFrame src={permission} title="Permission" alt="HieriesCode asking to run rm -rf dist and npm run build, with buttons to allow once, allow for this session, or deny." />}>
+          <div>
+            <Split eyebrow="Stay in control" title="It asks. You decide." media={<WindowFrame src="permission" title="Permission" alt="HieriesCode asking to run rm -rf dist and npm run build, with buttons to allow once, allow for this session, or deny." />}>
               <p>Before a risky command runs, HieriesCode shows exactly what it wants to do. Choose yes, yes for this session, or no and tell it what to do instead.</p>
             </Split>
           </div>
-          <div className="reveal">
-            <Split flip tone="plan" eyebrow="Plan mode" title="Agree on the plan before a file is touched." media={<WindowFrame src={plan} title="Plan mode" alt="Plan mode in HieriesCode: a four-step plan for rate limiting, waiting for approval." />}>
+          <div>
+            <Split flip tone="plan" eyebrow="Plan mode" title="Agree on the plan before a file is touched." media={<WindowFrame src="plan" title="Plan mode" alt="Plan mode in HieriesCode: a four-step plan for rate limiting, waiting for approval." />}>
               <p>For bigger changes, it explores your project read-only, asks questions and writes a plan. Approve it and it starts building.</p>
             </Split>
           </div>
-          <div className="reveal">
+          <div>
             <Split eyebrow="Review and undo" title="Every change, visible. Any edit, undone." media={
               <div className="relative">
-                <WindowFrame src={changes} title="Changes" alt="The Changes panel in HieriesCode showing three edited files as colored diffs, with a Revert all button." />
+                <WindowFrame src="changes" title="Changes" alt="The Changes panel in HieriesCode showing three edited files as colored diffs, with a Revert all button." />
                 <StatusChip dot="success" className="absolute right-6 -bottom-4 shadow-md">3 files restored</StatusChip>
               </div>
             }>
@@ -206,14 +198,14 @@ export default function HomePage() {
       </section>
 
       <Section id="desktop" tone="ivory" className="defer-paint">
-        <div className="mx-auto mb-12 flex max-w-2xl flex-col items-center gap-4 text-center">
+        <Reveal className="mx-auto mb-12 flex max-w-2xl flex-col items-center gap-4 text-center">
           <div className="flex items-center gap-3"><Eyebrow>HieriesCode app</Eyebrow><Pill>Coming soon</Pill></div>
           <h2 className="font-display text-headline-sm font-bold lg:text-headline">The same agent, in a calm app.</h2>
           <p className="text-lead text-pretty text-muted">Not a terminal person? The desktop app will give you the same agent in a bright, focused window: conversations on the left, changes and to-dos on the right.</p>
-        </div>
-        <div className="mx-auto max-w-4xl">
-          <WindowFrame src={appHome} title="HieriesCode" sizes="(min-width: 960px) 896px, 100vw" className="shadow-lg" alt="The HieriesCode start screen with saved conversations on the left and a box to describe the next task." />
-        </div>
+        </Reveal>
+        <Reveal effect="zoom" className="mx-auto max-w-4xl">
+          <WindowFrame src="app-home" title="HieriesCode" sizes="(min-width: 960px) 896px, 100vw" className="shadow-lg" alt="The HieriesCode start screen with saved conversations on the left and a box to describe the next task." />
+        </Reveal>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <ButtonLink href="/desktop">See what&apos;s coming</ButtonLink>
           <ButtonLink href={links.github} variant="secondary">Follow on GitHub</ButtonLink>
@@ -248,17 +240,17 @@ export default function HomePage() {
 
       <Section id="safety" tone="ivory" className="defer-paint">
         <SectionHeading eyebrow="Safety" title="Built to be trusted with your code." />
-        <div className="grid gap-6 md:grid-cols-2">
+        <RevealGroup className="grid gap-6 md:grid-cols-2">
           {safety.map((s) => (
-            <article key={s.title} className={`${cardClass} flex items-start gap-4`}>
+            <RevealItem key={s.title} className="flex *:w-full"><article className={`${cardClass} flex items-start gap-4`}>
               <IconTile icon={s.icon} />
               <div>
                 <h3 className="mb-1 font-display text-title font-semibold">{s.title}</h3>
                 <p className="text-body text-muted">{s.text}</p>
               </div>
-            </article>
+            </article></RevealItem>
           ))}
-        </div>
+        </RevealGroup>
         <ArrowLink href="/safety" className="mt-10">Read how safety works, including what it doesn&apos;t do</ArrowLink>
       </Section>
 
@@ -270,7 +262,6 @@ export default function HomePage() {
         </div>
       </Section>
 
-      <OpenSourceBand />
       <FinalCta />
     </>
   );

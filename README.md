@@ -29,7 +29,8 @@ pnpm dev
 | `lib/docs.ts` | Docs pages, their order and descriptions |
 | `lib/changelog.ts` | Releases, copied from the CLI's `web/src/changelog.ts` |
 | `content/docs/` | The docs, one MDX file per page |
-| `components/` | `ui`, `layout`, `marketing` and `docs` components |
+| `components/` | `ui`, `layout`, `marketing`, `docs` and `motion` (animation) components |
+| `public/screenshots/` | App pictures, ready-made at three widths |
 | `app/globals.css` | Design tokens |
 
 Metadata, the sitemap, social images, `llms.txt` and docs search are all generated from these files.

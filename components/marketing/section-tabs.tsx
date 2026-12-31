@@ -1,5 +1,6 @@
 "use client";
 
+import * as m from "motion/react-m";
 import { useEffect, useState } from "react";
 
 /** Sticky in-page navigation that marks the section you are reading. */
@@ -26,9 +27,10 @@ export function SectionTabs({ label, items }: { label: string; items: { id: stri
             key={i.id}
             href={`#${i.id}`}
             aria-current={active === i.id ? "true" : undefined}
-            className="rounded-full px-3 py-1.5 text-label font-medium whitespace-nowrap text-muted hover:text-ink aria-[current=true]:bg-gold-tint aria-[current=true]:text-gold-text"
+            className="relative rounded-full px-3 py-1.5 text-label font-medium whitespace-nowrap text-muted transition-colors hover:text-ink aria-[current=true]:text-gold-text"
           >
-            {i.label}
+            {active === i.id ? <m.span layoutId="section-pill" className="absolute inset-0 rounded-full bg-gold-tint" transition={{ type: "spring", stiffness: 420, damping: 36 }} /> : null}
+            <span className="relative">{i.label}</span>
           </a>
         ))}
       </div>

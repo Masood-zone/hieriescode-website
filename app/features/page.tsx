@@ -8,10 +8,6 @@ import { WindowFrame } from "@/components/ui/window-frame";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { PACKAGE } from "@/lib/site";
-import changes from "@/public/screenshots/changes.png";
-import permission from "@/public/screenshots/permission.png";
-import plan from "@/public/screenshots/plan.png";
-import session from "@/public/screenshots/session.png";
 
 export const metadata = pageMetadata(routes.features);
 
@@ -20,30 +16,30 @@ const sections: { id: string; tab: string; eyebrow: string; title: string; text:
   {
     id: "agent", tab: "Agent", eyebrow: "Agent", title: "Reads, edits and runs.",
     text: "Ask in plain language. HieriesCode opens files across your project, edits and creates code, runs shell commands, and searches the web when it needs up-to-date answers. After it changes files, it checks its own work with your tests or type-check.",
-    media: <WindowFrame src={session} priority title="HieriesCode" alt="HieriesCode reading project files while it adds a rate limiter, with a task checklist." />,
+    media: <WindowFrame src="session" priority title="HieriesCode" alt="HieriesCode reading project files while it adds a rate limiter, with a task checklist." />,
     href: "/docs/your-first-task", link: "Try your first task",
   },
   {
     id: "safety", tab: "Safety", eyebrow: "Safety", title: "Asks before risky actions.",
     text: "In normal modes, file tools stay inside the folder you started in and leave .env files alone. In Auto and Manual, risky commands like git push or rm -rf pause and wait for your approval.",
-    media: <WindowFrame src={permission} title="Permission" alt="A prompt asking for approval before running a command that deletes files." />,
+    media: <WindowFrame src="permission" title="Permission" alt="A prompt asking for approval before running a command that deletes files." />,
     href: "/safety", link: "How safety works",
   },
   {
     id: "plan-mode", tab: "Plan mode", eyebrow: "Plan mode", title: "Plan before it builds.",
     text: <>For bigger changes, switch to Plan mode with <InlineCode>/plan</InlineCode>. HieriesCode explores your codebase read-only, asks clarifying questions, and writes a clear plan that waits for your yes.</>,
-    media: <WindowFrame src={plan} title="Plan mode" alt="A four-step plan in HieriesCode waiting for approval." />,
+    media: <WindowFrame src="plan" title="Plan mode" alt="A four-step plan in HieriesCode waiting for approval." />,
     href: "/docs/plan-mode", link: "Plan mode guide",
   },
   {
     id: "undo", tab: "Undo", eyebrow: "Undo and rewind", title: "Every edit, reversible.",
     text: <>See every edited file as a clear diff. Run <InlineCode>/undo</InlineCode> to put back every file the last reply edited, or <InlineCode>/rewind</InlineCode> to return to an earlier message. Changes made by shell commands are not undone.</>,
-    media: <WindowFrame src={changes} title="Changes" alt="Edited files shown as diffs, with a Revert all button." />,
+    media: <WindowFrame src="changes" title="Changes" alt="Edited files shown as diffs, with a Revert all button." />,
     href: "/docs/undo-and-rewind", link: "What undo covers",
   },
   {
     id: "models", tab: "Models", eyebrow: "Models", title: "Any model you like.",
-    text: "Runs on NVIDIA NIM by default with your own free API key. Switch anytime to OpenAI, Anthropic, OpenRouter, Groq, Together, DeepSeek, Mistral, Gemini, or local models through Ollama and LM Studio.",
+    text: "Runs on NVIDIA NIM by default with your own API key. Switch anytime to OpenAI, Anthropic, OpenRouter, Groq, Together, DeepSeek, Mistral, Gemini, or local models through Ollama and LM Studio.",
     media: <Terminal title={P}><Cmd>h-chat login groq</Cmd><Cmd>h-chat models groq</Cmd><Cmd>h-chat -m ollama:llama3:8b</Cmd></Terminal>,
     href: "/docs/providers", link: "All providers",
   },

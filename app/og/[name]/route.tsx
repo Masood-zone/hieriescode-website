@@ -18,17 +18,18 @@ export async function GET(_: Request, { params }: { params: Promise<{ name: stri
   const [medium, bold] = await Promise.all([font(500), font(700)]);
 
   const heading = route.path === "/" ? site.tagline : route.title.replace(" | Docs", "");
-  const label = route.path.startsWith("/docs") ? "Documentation" : route.path === "/" ? "Free and open source" : site.name;
+  const label = route.path.startsWith("/docs") ? "Documentation" : route.path === "/" ? "AI coding agent" : site.name;
 
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, background: "#FBF9F4", color: "#14213D", fontFamily: "Space Grotesk", borderBottom: "16px solid #B8963E" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <svg width="64" height="64" viewBox="0 0 28 28" fill="none">
-            <rect x="4" y="4" width="5" height="20" rx="2.5" fill="#14213D" />
-            <rect x="19" y="4" width="5" height="20" rx="2.5" fill="#14213D" />
-            <ellipse cx="14" cy="14" rx="11.5" ry="4.25" stroke="#B8963E" strokeWidth="2.2" />
-            <rect x="4" y="12.5" width="5" height="4" fill="#14213D" />
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginLeft: -16 }}>
+          <svg width="92" height="88" viewBox="16 14.5 96 92" fill="none">
+            <path d="M64 18Q65.3 24.7 71 26Q65.3 27.3 64 34Q62.7 27.3 57 26Q62.7 24.7 64 18Z" fill="#E9B549" />
+            <path d="M50 33.8A23 8.5 0 0 0 47.5 46.4M78 33.8A23 8.5 0 0 1 80.5 46.4" stroke="#E9B549" strokeWidth="6.5" strokeLinecap="round" />
+            <rect x="41.25" y="53" width="11.75" height="50" rx="3" fill="#102040" />
+            <rect x="75" y="53" width="11.75" height="50" rx="3" fill="#102040" />
+            <rect x="52" y="71.75" width="24" height="10.75" fill="#102040" />
           </svg>
           <div style={{ display: "flex", fontSize: 44, fontWeight: 700 }}>Hieries<span style={{ color: "#83661E" }}>Code</span></div>
         </div>

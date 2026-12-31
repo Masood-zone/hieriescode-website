@@ -94,18 +94,16 @@
 
 /* Sections fade and rise 12px as they scroll into view, with no JavaScript.
    Browsers without scroll timelines simply show the content. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
-    @keyframes reveal {
-      from { transform: translateY(12px); }
-      to { transform: none; }
-    }
-  }
+/* FAQ answers open smoothly where the browser supports it. */
+@supports (interpolate-size: allow-keywords) {
+  details { interpolate-size: allow-keywords; }
+  details::details-content { block-size: 0; overflow: clip; transition: block-size 280ms cubic-bezier(0.22, 1, 0.36, 1), content-visibility 280ms allow-discrete; }
+  details[open]::details-content { block-size: auto; }
+}
+
+/* Print everything, including sections not yet scrolled into view. */
+@media print {
+  [data-motion] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

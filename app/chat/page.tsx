@@ -1,4 +1,5 @@
 import { FileText, ImageIcon, MessageSquare, PenLine, Search, SlidersHorizontal } from "lucide-react";
+import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { ArrowLink, ButtonLink } from "@/components/ui/button-link";
 import { JsonLd } from "@/components/ui/json-ld";
 import { cardClass, Container, IconTile, InlineCode, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
@@ -33,21 +34,21 @@ export default function ChatPage() {
       </PageHero>
       <Section tone="ivory">
         <SectionHeading eyebrow="What it does" title="One place to learn something." />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <RevealGroup className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
-            <article key={f.title} className={`${cardClass} flex flex-col gap-4`}>
+            <RevealItem key={f.title} className="flex *:w-full"><article className={`${cardClass} flex flex-col gap-4`}>
               <IconTile icon={f.icon} />
               <h3 className="font-display text-title font-semibold">{f.title}</h3>
               <p className="text-body text-pretty text-muted">{f.text}</p>
-            </article>
+            </article></RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </Section>
       <Section>
         <SectionHeading eyebrow="Two different things" title="H-chat or h-chat web?">
           The names are close, but they are separate products. H-chat is a website. <InlineCode>h-chat web</InlineCode> is the coding agent from the CLI, opened in your browser.
         </SectionHeading>
-        <div className="overflow-x-auto rounded-lg border border-line bg-surface" tabIndex={0} role="region" aria-label="H-chat compared with h-chat web">
+        <Reveal effect="zoom"><div className="overflow-x-auto rounded-lg border border-line bg-surface" tabIndex={0} role="region" aria-label="H-chat compared with h-chat web">
           <table className="w-full min-w-[560px] text-left text-body">
             <thead className="border-b border-line bg-surface-alt text-label">
               <tr><td className="px-5 py-3" /><th scope="col" className="px-5 py-3 font-semibold">H-chat</th><th scope="col" className="px-5 py-3 font-semibold">h-chat web</th></tr>
@@ -58,7 +59,7 @@ export default function ChatPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </div></Reveal>
         <ArrowLink href="/cli#web" className="mt-8">More about h-chat web</ArrowLink>
       </Section>
       <section className="bg-surface-alt py-16">

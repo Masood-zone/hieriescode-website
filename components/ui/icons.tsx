@@ -7,22 +7,25 @@ export function GithubIcon({ size = 20 }: { size?: number }) {
   );
 }
 
-/** The halo H: two navy bars with a gold halo threaded through them. */
-export function HaloMark({ size = 28, bars = "#14213D" }: { size?: number; bars?: string }) {
+/** The official symbol: an H under a broken halo and a star. */
+export function LogoMark({ size = 36, bars = "#102040" }: { size?: number; bars?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 28 28" fill="none" aria-hidden="true">
-      <rect x="4" y="4" width="5" height="20" rx="2.5" fill={bars} />
-      <rect x="19" y="4" width="5" height="20" rx="2.5" fill={bars} />
-      <ellipse cx="14" cy="14" rx="11.5" ry="4.25" stroke="#B8963E" strokeWidth="2.2" />
-      <rect x="4" y="12.5" width="5" height="4" fill={bars} />
+    <svg width={size} height={size} viewBox="16 14.5 96 92" fill="none" aria-hidden="true">
+      <path d="M64 18Q65.3 24.7 71 26Q65.3 27.3 64 34Q62.7 27.3 57 26Q62.7 24.7 64 18Z" fill="#E9B549" />
+      <path d="M50 33.8A23 8.5 0 0 0 47.5 46.4M78 33.8A23 8.5 0 0 1 80.5 46.4" stroke="#E9B549" strokeWidth="6.5" strokeLinecap="round" />
+      <g fill={bars}>
+        <rect x="41.25" y="53" width="11.75" height="50" rx="3" />
+        <rect x="75" y="53" width="11.75" height="50" rx="3" />
+        <rect x="52" y="71.75" width="24" height="10.75" />
+      </g>
     </svg>
   );
 }
 
 export function Wordmark() {
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <HaloMark />
+    <span className="inline-flex items-center gap-1.5">
+      <LogoMark />
       <span className="font-display text-title font-bold whitespace-nowrap">Hieries<span className="text-gold-text">Code</span></span>
     </span>
   );

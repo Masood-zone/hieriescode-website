@@ -15,7 +15,7 @@ export const site = {
   url: resolveSiteUrl(),
   tagline: "An AI coding agent that asks before it acts.",
   description:
-    "HieriesCode is a free, open source AI coding agent for your terminal and browser. It reads your project, edits files and asks before risky commands.",
+    "HieriesCode is an AI coding agent for your terminal and browser. It reads your project, edits files and asks before risky commands.",
   /** Preview deployments must stay out of search results. */
   indexable: process.env.VERCEL_ENV !== "preview",
 } as const;

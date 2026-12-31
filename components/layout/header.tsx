@@ -1,6 +1,8 @@
 "use client";
 
 import { Menu, X } from "lucide-react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -52,8 +54,9 @@ export function Header() {
         <Link href="/" aria-label="HieriesCode home" className="flex"><Wordmark /></Link>
         <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex">
           {nav.map((n) => (
-            <Link key={n.href} href={n.href} aria-current={current(n.href)} className="py-2 text-label font-medium text-muted hover:text-ink aria-[current=page]:text-ink">
+            <Link key={n.href} href={n.href} aria-current={current(n.href)} className="relative py-2 text-label font-medium text-muted transition-colors hover:text-ink aria-[current=page]:text-ink">
               {n.label}
+              {current(n.href) ? <m.span layoutId="nav-underline" className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-gold" transition={{ type: "spring", stiffness: 420, damping: 34 }} /> : null}
             </Link>
           ))}
         </nav>
@@ -61,13 +64,13 @@ export function Header() {
           <a href={links.github} aria-label="HieriesCode on GitHub" rel="noopener" className="flex size-10 items-center justify-center rounded-control text-muted hover:bg-surface-alt hover:text-ink">
             <GithubIcon />
           </a>
-          <ButtonLink href="/docs/install" size="sm">Install free</ButtonLink>
+          <ButtonLink href="/docs/install" size="sm">Install</ButtonLink>
         </div>
         <button
           ref={toggle}
           type="button"
           aria-expanded={open}
-          aria-controls="mobile-nav"
+          aria-controls={open ? "mobile-nav" : undefined}
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpenOn(open ? null : pathname)}
           className="flex size-11 items-center justify-center rounded-control border border-line bg-surface hover:border-gold lg:hidden"
@@ -75,7 +78,10 @@ export function Header() {
           {open ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
         </button>
       </div>
-      <div id="mobile-nav" hidden={!open} className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-line px-6 py-4 lg:hidden">
+      <AnimatePresence>
+      {open ? (
+      <m.div id="mobile-nav" key="menu" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden lg:hidden">
+      <div className="max-h-[calc(100dvh-72px)] overflow-y-auto border-t border-line px-6 py-4">
         <nav aria-label="Mobile" className="flex flex-col">
           {nav.map((n) => (
             <Link key={n.href} href={n.href} aria-current={current(n.href)} className="py-3 text-body aria-[current=page]:font-semibold">{n.label}</Link>
@@ -83,9 +89,12 @@ export function Header() {
         </nav>
         <div className="mt-3 flex items-center justify-between border-t border-line pt-4">
           <a href={links.github} rel="noopener" className="inline-flex min-h-11 items-center gap-2 text-label font-medium text-muted"><GithubIcon size={18} /> GitHub</a>
-          <ButtonLink href="/docs/install">Install free</ButtonLink>
+          <ButtonLink href="/docs/install">Install</ButtonLink>
         </div>
       </div>
+      </m.div>
+      ) : null}
+      </AnimatePresence>
     </header>
   );
 }

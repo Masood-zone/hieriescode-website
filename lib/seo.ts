@@ -28,7 +28,7 @@ const ORG_ID = `${site.url}/#organization`;
 export const siteJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": ORG_ID, name: site.company, url: site.url, logo: absoluteUrl("/android-chrome-512x512.png"), sameAs: [links.company] },
+    { "@type": "Organization", "@id": ORG_ID, name: site.company, url: site.url, logo: absoluteUrl("/logo.png"), sameAs: [links.company] },
     { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url, description: site.description, inLanguage: "en", publisher: { "@id": ORG_ID } },
   ],
 };
@@ -47,7 +47,6 @@ export const softwareJsonLd = {
   installUrl: absoluteUrl("/docs/install"),
   license: "https://opensource.org/license/mit",
   identifier: PACKAGE,
-  offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
   publisher: { "@id": ORG_ID },
 };
 

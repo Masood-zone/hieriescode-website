@@ -95,7 +95,7 @@ async function check() {
 
       for (const img of tags(body, "img")) {
         if (img.alt === undefined) fail(path, `image without alt text: ${img.src}`);
-        if (img.src?.startsWith("/")) assets.set(img.src, path);
+        for (const src of [img.src, ...(img.srcset ?? "").split(",").map((s) => s.trim().split(" ")[0])]) if (src?.startsWith("/")) assets.set(src, path);
       }
       for (const a of tags(body, "a")) {
         if (!a.href) { fail(path, "has a link without an address"); continue; }

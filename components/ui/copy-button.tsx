@@ -1,6 +1,8 @@
 "use client";
 
 import { Check, Copy } from "lucide-react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { useEffect, useRef, useState } from "react";
 
 export function CopyButton({ text, label = "Copy command", dark = false }: { text: string; label?: string; dark?: boolean }) {
@@ -25,9 +27,13 @@ export function CopyButton({ text, label = "Copy command", dark = false }: { tex
       type="button"
       onClick={copy}
       aria-label={label}
-      className={`inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-sm border px-2.5 text-label font-medium transition hover:border-gold ${dark ? "border-ivory/30 text-ivory" : "border-line bg-surface text-ink"}`}
+      className={`inline-flex min-h-8 shrink-0 items-center gap-1.5 rounded-sm border px-2.5 text-label font-medium transition active:scale-95 hover:border-gold ${dark ? "border-ivory/30 text-ivory" : "border-line bg-surface text-ink"}`}
     >
-      <Icon size={14} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
+      <AnimatePresence mode="wait" initial={false}>
+        <m.span key={state === "copied" ? "check" : "copy"} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.4, opacity: 0 }} transition={{ duration: 0.13 }}>
+          <Icon size={14} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
+        </m.span>
+      </AnimatePresence>
       <span aria-live="polite">{state === "copied" ? "Copied" : state === "failed" ? "Press Ctrl+C" : "Copy"}</span>
     </button>
   );

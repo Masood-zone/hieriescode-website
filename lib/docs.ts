@@ -15,7 +15,7 @@ export const docGroups: DocGroup[] = [
     title: "Getting started",
     pages: [
       { slug: "install", title: "Install", description: "Install the HieriesChat CLI on Windows, macOS or Linux with one command, and fix the usual problems if h-chat is not found." },
-      { slug: "log-in", title: "Log in", description: "Get a free NVIDIA API key, log in to h-chat once, and see where the key is kept on your computer." },
+      { slug: "log-in", title: "Log in", description: "Get an NVIDIA API key, log in to h-chat once, and see where the key is kept on your computer." },
       { slug: "your-first-task", title: "Your first task", description: "Open a project, ask for a change in plain language, answer the prompts and check what h-chat did." },
     ],
   },
@@ -36,7 +36,7 @@ export const docGroups: DocGroup[] = [
       { slug: "providers", title: "Providers", description: "Use HieriesCode with NVIDIA NIM, OpenAI, Anthropic, OpenRouter, Groq, Together, DeepSeek, Mistral, Gemini, Ollama or LM Studio." },
       { slug: "switching-models", title: "Switching models", description: "Pick a model for one run, for a session or as your default, and use different models for planning and helper agents." },
       { slug: "fallback-model", title: "Fallback model", description: "Set a backup model that h-chat switches to when your main model is busy, down or unreachable." },
-      { slug: "rate-limits", title: "Rate limits", description: "How h-chat stays under NVIDIA's free limit of 40 requests a minute, and how to use more than one key." },
+      { slug: "rate-limits", title: "Rate limits", description: "How h-chat stays under NVIDIA's limit of 40 requests a minute, and how to use more than one key." },
     ],
   },
   {

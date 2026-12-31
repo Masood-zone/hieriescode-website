@@ -1,8 +1,10 @@
 import { Check, TriangleAlert } from "lucide-react";
 import { ModeTable } from "@/components/docs/mode-table";
+import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { ArrowLink } from "@/components/ui/button-link";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Container, InlineCode, PageHero, Section, SectionHeading } from "@/components/ui/primitives";
+import { WindowFrame } from "@/components/ui/window-frame";
 import { routes } from "@/lib/routes";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -28,21 +30,21 @@ const doesnt = [
 function List({ items, good }: { items: string[][]; good: boolean }) {
   const Icon = good ? Check : TriangleAlert;
   return (
-    <ul className="grid gap-x-12 gap-y-8 md:grid-cols-2">
+    <RevealGroup as="ul" className="grid gap-x-12 gap-y-8 md:grid-cols-2">
       {items.map(([title, text]) => (
-        <li key={title} className="flex gap-4">
+        <RevealItem as="li" key={title} className="flex gap-4">
           <Icon size={20} strokeWidth={1.75} aria-hidden="true" className={`mt-1 shrink-0 ${good ? "text-success" : "text-gold"}`} />
           <div><h3 className="mb-1 font-display text-title font-semibold">{title}</h3><p className="text-body text-pretty text-muted">{text}</p></div>
-        </li>
+        </RevealItem>
       ))}
-    </ul>
+    </RevealGroup>
   );
 }
 
 export default function SafetyPage() {
   return (
     <>
-      <PageHero eyebrow="Safety" title="What is protected, and what isn't.">
+      <PageHero eyebrow="Safety" title="What is protected, and what isn't." media={<WindowFrame src="permission" priority title="Permission" sizes="(min-width: 1024px) 560px, 100vw" alt="HieriesCode asking for approval before running a command that deletes files." />}>
         A tool that can edit your files and run commands should be clear about its limits. This page covers the HieriesChat CLI and <InlineCode>h-chat web</InlineCode>.
       </PageHero>
       <Section tone="ivory"><SectionHeading eyebrow="What it does" title="Guards that are on by default." /><List items={does} good /></Section>

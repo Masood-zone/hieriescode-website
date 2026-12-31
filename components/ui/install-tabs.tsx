@@ -1,5 +1,7 @@
 "use client";
 
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { type KeyboardEvent, useId, useRef, useState } from "react";
 import { install } from "@/lib/site";
 import { CopyButton } from "./copy-button";
@@ -24,27 +26,28 @@ export function InstallTabs() {
     <div className="w-full overflow-hidden rounded-lg border border-line bg-code-surface">
       <div className="flex items-center justify-between gap-3 border-b border-line bg-surface-alt px-3.5 py-2">
         <div role="tablist" aria-label="Package manager" className="flex gap-1" onKeyDown={onKeyDown}>
-          {managers.map((m) => (
+          {managers.map((pm) => (
             <button
-              key={m}
-              ref={(el) => { tabs.current[m] = el; }}
+              key={pm}
+              ref={(el) => { tabs.current[pm] = el; }}
               type="button"
               role="tab"
-              id={`${id}-${m}`}
-              aria-selected={m === active}
+              id={`${id}-${pm}`}
+              aria-selected={pm === active}
               aria-controls={`${id}-panel`}
-              tabIndex={m === active ? 0 : -1}
-              onClick={() => setActive(m)}
-              className={`min-h-8 rounded-sm border px-2.5 text-label font-medium ${m === active ? "border-line bg-surface text-ink" : "border-transparent text-muted hover:text-ink"}`}
+              tabIndex={pm === active ? 0 : -1}
+              onClick={() => setActive(pm)}
+              className={`relative min-h-8 rounded-sm px-2.5 text-label font-medium transition-colors ${pm === active ? "text-ink" : "text-muted hover:text-ink"}`}
             >
-              {m}
+              {pm === active ? <m.span layoutId={`${id}-pill`} className="absolute inset-0 rounded-sm border border-line bg-surface" transition={{ type: "spring", stiffness: 480, damping: 36 }} /> : null}
+              <span className="relative">{pm}</span>
             </button>
           ))}
         </div>
         <CopyButton text={install[active]} label="Copy install command" />
       </div>
       <p role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-${active}`} tabIndex={0} className="px-4 py-4 font-mono text-code [overflow-wrap:anywhere]">
-        <span className="text-gold-text select-none" aria-hidden="true">$ </span>{install[active]}
+        <span className="text-gold-text select-none" aria-hidden="true">$ </span><AnimatePresence initial={false} mode="wait"><m.span key={active} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.12 }}>{install[active]}</m.span></AnimatePresence>
       </p>
     </div>
   );
