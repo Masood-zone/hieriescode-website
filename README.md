@@ -1,5 +1,7 @@
 # HieriesCode website
 
+**Live site:** https://hieriescodesite.vercel.app
+
 The official website and documentation for [HieriesCode](https://github.com/Masood-zone/HieriesCode): the HieriesChat CLI, the hosted H-chat and the upcoming desktop app.
 
 Built with Next.js (App Router), TypeScript, Tailwind CSS v4 and MDX. Every page is static.
