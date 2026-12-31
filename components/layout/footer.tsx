@@ -37,7 +37,7 @@ export function Footer() {
         </div>
         <div className="mt-12 flex flex-col justify-between gap-2 border-t border-line pt-6 text-label text-muted sm:flex-row">
           <p>© 2026 {site.company}. No tracking, no cookies on this site.</p>
-          <p>Made with care in light mode.</p>
+          <p>Made with care, in light and dark.</p>
         </div>
       </Container>
     </footer>

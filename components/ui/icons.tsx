@@ -8,7 +8,7 @@ export function GithubIcon({ size = 20 }: { size?: number }) {
 }
 
 /** The official symbol: an H under a broken halo and a star. */
-export function LogoMark({ size = 36, bars = "#102040" }: { size?: number; bars?: string }) {
+export function LogoMark({ size = 36, bars = "currentColor" }: { size?: number; bars?: string }) {
   return (
     <svg width={size} height={size} viewBox="16 14.5 96 92" fill="none" aria-hidden="true">
       <path d="M64 18Q65.3 24.7 71 26Q65.3 27.3 64 34Q62.7 27.3 57 26Q62.7 24.7 64 18Z" fill="#E9B549" />

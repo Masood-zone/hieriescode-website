@@ -21,7 +21,7 @@ export function WindowFrame({
         <span className="w-10" />
       </div>
       {/* eslint-disable-next-line @next/next/no-img-element -- already resized and compressed */}
-      <img src={file(1440)} srcSet={srcSet} sizes={sizes} width={2560} height={1600} alt={alt} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" className="block h-auto w-full" />
+      <img src={file(1440)} srcSet={srcSet} sizes={sizes} width={2560} height={1600} alt={alt} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : undefined} decoding="async" className="block h-auto w-full dark:brightness-90" />
     </div>
   );
 }

@@ -31,7 +31,7 @@ pnpm dev
 | `content/docs/` | The docs, one MDX file per page |
 | `components/` | `ui`, `layout`, `marketing`, `docs` and `motion` (animation) components |
 | `public/screenshots/` | App pictures, ready-made at three widths |
-| `app/globals.css` | Design tokens |
+| `app/globals.css` | Design tokens for the light and dark themes |
 
 Metadata, the sitemap, social images, `llms.txt` and docs search are all generated from these files.
 

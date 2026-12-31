@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/header";
 import { JsonLd } from "@/components/ui/json-ld";
 import { siteJsonLd } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { themeColors, themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], display: "swap" });
@@ -24,13 +25,20 @@ export const metadata: Metadata = {
     : { index: false, follow: false },
 };
 
-export const viewport: Viewport = { themeColor: "#fbf9f4", colorScheme: "light" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: themeColors.light },
+    { media: "(prefers-color-scheme: dark)", color: themeColors.dark },
+  ],
+  colorScheme: "light dark",
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}>
+      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body className="flex min-h-dvh flex-col font-sans">
-        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-control focus:bg-ink focus:px-4 focus:py-2 focus:text-label focus:text-ivory">
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-control focus:bg-action focus:px-4 focus:py-2 focus:text-label focus:text-on-action">
           Skip to content
         </a>
         <noscript><style>{"[data-motion]{opacity:1!important;transform:none!important;clip-path:none!important}"}</style></noscript>

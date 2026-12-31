@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { ButtonLink } from "@/components/ui/button-link";
 import { GithubIcon, Wordmark } from "@/components/ui/icons";
 import { links } from "@/lib/site";
+import { ThemeToggle } from "./theme-toggle";
 
 const nav = [
   { href: "/features", label: "Features" },
@@ -60,12 +61,15 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden items-center gap-2 lg:flex">
+          <ThemeToggle className="size-10 hover:bg-surface-alt" />
           <a href={links.github} aria-label="HieriesCode on GitHub" rel="noopener" className="flex size-10 items-center justify-center rounded-control text-muted hover:bg-surface-alt hover:text-ink">
             <GithubIcon />
           </a>
-          <ButtonLink href="/docs/install" size="sm">Install</ButtonLink>
+          <ButtonLink href="/docs/install" size="sm" className="ml-2">Install</ButtonLink>
         </div>
+        <div className="flex items-center gap-2 lg:hidden">
+        <ThemeToggle className="size-11" />
         <button
           ref={toggle}
           type="button"
@@ -73,10 +77,11 @@ export function Header() {
           aria-controls={open ? "mobile-nav" : undefined}
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpenOn(open ? null : pathname)}
-          className="flex size-11 items-center justify-center rounded-control border border-line bg-surface hover:border-gold lg:hidden"
+          className="flex size-11 items-center justify-center rounded-control border border-line bg-surface hover:border-gold"
         >
           {open ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}
         </button>
+        </div>
       </div>
       <AnimatePresence>
       {open ? (

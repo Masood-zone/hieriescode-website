@@ -2,9 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 const variants = {
-  primary: "bg-ink text-ivory hover:opacity-90",
+  primary: "bg-action text-on-action hover:opacity-90",
   secondary: "bg-surface text-ink border border-line hover:border-gold",
-  gold: "bg-halo text-ink hover:opacity-90",
+  gold: "bg-halo text-navy hover:opacity-90",
   onDark: "border border-ivory/30 text-ivory hover:border-gold",
 };
 const sizes = { sm: "px-4 py-2 min-h-9", md: "px-5 py-3 min-h-11" };

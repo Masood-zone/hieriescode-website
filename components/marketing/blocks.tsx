@@ -33,7 +33,7 @@ export function StatusChip({ dot, children, className = "" }: { dot: keyof typeo
 
 export function FinalCta() {
   return (
-    <section className="bg-ink py-16 text-ivory lg:py-24">
+    <section className="bg-band py-16 text-ivory lg:py-24">
       <Container><Reveal className="flex flex-col items-center gap-5 text-center">
         <h2 className="font-display text-headline-sm font-bold lg:text-headline">Hand off your next task.</h2>
         <p className="text-lead text-ivory/80">Install in one command, then ask in plain language.</p>

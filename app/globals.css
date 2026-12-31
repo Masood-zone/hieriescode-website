@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
-/* HieriesCode design system: warm paper surfaces, navy ink, muted gold. Light mode only. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* HieriesCode design system: warm paper surfaces, navy ink, muted gold. The dark theme is below. */
 @theme {
   --color-background: #fbf9f4;
   --color-surface: #ffffff;
@@ -17,6 +19,11 @@
   --color-success: #3e7a2a;
   --color-danger: #b03030;
   --color-plan: #1f6f6f;
+  /* Main buttons, and the band that closes each page. */
+  --color-action: #14213d;
+  --color-on-action: #f5f1e6;
+  --color-band: #14213d;
+  --color-navy: #14213d;
 
   --font-display: var(--font-space-grotesk), sans-serif;
   --font-sans: var(--font-inter), sans-serif;
@@ -64,7 +71,27 @@
 }
 
 @layer base {
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --color-background: #0d1424;
+    --color-surface: #16203a;
+    --color-surface-alt: #111a2f;
+    --color-code-surface: #0f1729;
+    --color-ink: #f1ecdf;
+    --color-muted: #a8b1c5;
+    --color-line: #2b3757;
+    --color-gold: #d0ab52;
+    --color-gold-text: #e3c06c;
+    --color-gold-tint: #302b20;
+    --color-success: #86c96b;
+    --color-danger: #f2958b;
+    --color-plan: #67c9c4;
+    --color-action: #f1ecdf;
+    --color-on-action: #14213d;
+    --color-band: #1b2950;
+  }
   html {
+    color-scheme: light;
     scroll-padding-top: 96px;
   }
   body {
@@ -89,11 +116,10 @@
 }
 
 @utility hero-glow {
-  background: radial-gradient(ellipse at center, rgb(232 196 104 / 0.34) 0%, rgb(232 196 104 / 0.08) 52%, rgb(251 249 244 / 0) 74%);
+  background: radial-gradient(ellipse at center, rgb(232 196 104 / 0.34) 0%, rgb(232 196 104 / 0.08) 52%, transparent 74%);
 }
+[data-theme="dark"] .hero-glow { opacity: 0.45; }
 
-/* Sections fade and rise 12px as they scroll into view, with no JavaScript.
-   Browsers without scroll timelines simply show the content. */
 /* FAQ answers open smoothly where the browser supports it. */
 @supports (interpolate-size: allow-keywords) {
   details { interpolate-size: allow-keywords; }

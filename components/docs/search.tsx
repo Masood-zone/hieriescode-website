@@ -95,7 +95,7 @@ export function DocsSearch() {
         aria-label="Search docs"
         onClose={() => { setQuery(""); setActive(0); }}
         onClick={(e) => { if (e.target === dialog.current) dialog.current?.close(); }}
-        className="mx-auto mt-[12vh] w-[min(600px,calc(100vw-32px))] rounded-lg border border-line bg-surface p-0 text-ink shadow-lg backdrop:bg-ink/30"
+        className="mx-auto mt-[12vh] w-[min(600px,calc(100vw-32px))] rounded-lg border border-line bg-surface p-0 text-ink shadow-lg backdrop:bg-black/40"
       >
         <div className="flex items-center gap-3 border-b border-line px-4">
           <Search size={18} strokeWidth={1.5} className="shrink-0 text-gold" aria-hidden="true" />
