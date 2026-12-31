@@ -50,8 +50,12 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     } catch {
       // Storage is blocked: the choice lasts until the page is reloaded.
     }
-    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.startViewTransition(() => apply(next));
-    else apply(next);
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // A second quick click skips the first fade, which is fine.
+      document.startViewTransition(() => apply(next)).ready.catch(() => {});
+    } else {
+      apply(next);
+    }
   }
 
   return (
