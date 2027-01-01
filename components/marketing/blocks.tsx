@@ -36,13 +36,13 @@ export function FinalCta() {
     <section className="bg-band py-16 text-ivory lg:py-24">
       <Container><Reveal className="flex flex-col items-center gap-5 text-center">
         <h2 className="font-display text-headline-sm font-bold lg:text-headline">Hand off your next task.</h2>
-        <p className="text-lead text-ivory/80">Get the Windows app, or install the CLI with one command.</p>
+        <p className="text-lead text-ivory/80">Get the desktop app, or install the CLI with one command.</p>
         <div className="flex w-full max-w-2xl items-center justify-between gap-4 rounded-control border border-ivory/20 bg-ivory/5 px-4 py-3 text-left">
           <p className="font-mono text-code [overflow-wrap:anywhere]"><span className="text-halo select-none" aria-hidden="true">$ </span>{install.npm}</p>
           <CopyButton text={install.npm} label="Copy install command" dark />
         </div>
         <div className="flex flex-wrap justify-center gap-4">
-          <ButtonLink href="/desktop" variant="gold">Get the Windows app</ButtonLink>
+          <ButtonLink href="/desktop" variant="gold">Get the desktop app</ButtonLink>
           <ButtonLink href="/docs/install" variant="onDark">Install the CLI</ButtonLink>
         </div>
       </Reveal></Container>

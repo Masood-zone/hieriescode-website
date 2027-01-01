@@ -47,9 +47,9 @@ export default async function ChangelogPage() {
   const desktop = await getDesktopReleases();
   return (
     <>
-      <PageHero eyebrow="Changelog" title="What's new.">Releases of HieriesCode for Windows, and of the HieriesChat CLI with the browser app that comes with it.</PageHero>
+      <PageHero eyebrow="Changelog" title="What's new.">Releases of the HieriesCode desktop app, and of the HieriesChat CLI with the browser app that comes with it.</PageHero>
       <Container className="flex flex-col gap-16 pb-16 lg:pb-[120px]">
-        <Product id="desktop" title="HieriesCode for Windows"
+        <Product id="desktop" title="HieriesCode desktop app"
           intro={desktop.length
             ? <p>The app you download here tells you when there is a new version.</p>
             : <p>Version 1.0 is in its final checks. Its changes will be listed here when it comes out.</p>}

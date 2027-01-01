@@ -2,7 +2,7 @@ import { AppWindow, ChevronDown, FileDown, House, ShieldCheck, UserRound, Wifi }
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { InlineCommand } from "@/components/ui/command";
-import type { DesktopRelease } from "@/lib/releases";
+import type { DesktopDownload } from "@/lib/releases";
 
 const a = "text-gold-text underline underline-offset-2";
 type Version = "11" | "10";
@@ -127,13 +127,13 @@ function OffAndOn({ version, file, open }: { version: Version; file: string; ope
 }
 
 /** What to do when Windows stops the unsigned installer. Remove it once the installer is signed. */
-export function WindowsGuide({ release }: { release: DesktopRelease }) {
-  const file = `HieriesCode-Setup-${release.version}-x64.exe`;
+export function WindowsGuide({ download }: { download: DesktopDownload }) {
+  const { file } = download;
   return (
     <section id="windows-warning" className="mx-auto max-w-4xl rounded-lg border border-line bg-surface p-6 lg:p-10">
       <h2 className="mb-3 font-display text-headline-sm font-bold">If Windows shows a warning</h2>
       <div className="flex max-w-2xl flex-col items-start gap-4 text-body text-pretty text-muted">
-        <p>The installer isn&apos;t code-signed yet, so Windows can&apos;t confirm who made it. First make sure you have our file: download it only from this page or our <a href={release.url} rel="noopener" className={a}>GitHub release</a>. To check it, run this in PowerShell in your Downloads folder and compare the result with SHA256SUMS.txt on the release page. If they differ, delete the file.</p>
+        <p>The installer isn&apos;t code-signed yet, so Windows can&apos;t confirm who made it. First make sure you have our file: download it only from this page or our <a href={download.releaseUrl} rel="noopener" className={a}>GitHub release</a>. To check it, run this in PowerShell in your Downloads folder and compare the result with SHA256SUMS.txt on the release page. If they differ, delete the file.</p>
         <InlineCommand command={`Get-FileHash ${file}`} />
       </div>
 

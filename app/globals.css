@@ -2,6 +2,12 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+/* The visitor's system, set by lib/os.ts. Without it (phones, unknown systems, no JavaScript) none of these apply. */
+@custom-variant on-windows (&:where([data-os="windows"] *));
+@custom-variant on-mac (&:where([data-os="mac"] *));
+@custom-variant on-linux (&:where([data-os="linux"] *));
+@custom-variant on-known (&:where([data-os] *));
+
 /* HieriesCode design system: warm paper surfaces, navy ink, muted gold. The dark theme is below. */
 @theme {
   --color-background: #fbf9f4;

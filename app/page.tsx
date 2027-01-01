@@ -1,7 +1,7 @@
-import { ArrowLeftRight, BookOpen, Check, Code, Cpu, Download, MessagesSquare, EyeOff, Folder, Globe, KeyRound, ListChecks, Lock, Monitor, ShieldCheck, SquareTerminal, Undo2 } from "lucide-react";
-import Link from "next/link";
+import { ArrowLeftRight, BookOpen, Check, Code, Cpu, MessagesSquare, EyeOff, Folder, Globe, KeyRound, ListChecks, Lock, Monitor, ShieldCheck, SquareTerminal, Undo2 } from "lucide-react";
 import { HeroVisual } from "@/components/motion/hero-visual";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
+import { DownloadButtons } from "@/components/marketing/download-buttons";
 import { FinalCta, Split, StatusChip } from "@/components/marketing/blocks";
 import { topFaq } from "@/components/marketing/faq-items";
 import { ArrowLink, ButtonLink } from "@/components/ui/button-link";
@@ -9,7 +9,7 @@ import { Cmd, InlineCommand, Out, Terminal } from "@/components/ui/command";
 import { Faq } from "@/components/ui/faq";
 import { cardClass, Container, Eyebrow, IconTile, InlineCode, Pill, Section, SectionHeading } from "@/components/ui/primitives";
 import { AppScreenshot, WindowFrame } from "@/components/ui/window-frame";
-import { getDesktopDownload } from "@/lib/releases";
+import { desktopSystems, getDesktopDownloads } from "@/lib/releases";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { install } from "@/lib/site";
@@ -25,7 +25,7 @@ const problems = [
 const ways = [
   { icon: SquareTerminal, badge: "Available now", title: "CLI and h-chat web", text: "The coding agent, on your computer. Use it in your terminal, or run h-chat web to use it in your browser. It works on your project files.", href: "/cli", link: "About the CLI" },
   { icon: Globe, badge: "Available now", title: "H-chat on the web", text: "A separate hosted chat for questions, research and documents. Nothing to install. Sign up and start. It does not touch your project.", href: "/chat", link: "About H-chat" },
-  { icon: Monitor, badge: null, title: "Desktop app", text: "The same coding agent in its own window on Windows, with no terminal needed. macOS and Linux are planned.", href: "/desktop", link: "About the desktop app" },
+  { icon: Monitor, badge: null, title: "Desktop app", text: null, href: "/desktop", link: "About the desktop app" },
 ];
 
 const steps = [
@@ -51,9 +51,10 @@ const safety = [
 ];
 
 export default async function HomePage() {
-  const release = await getDesktopDownload();
-  const download = release?.download;
-  const desktopStatus = release ? "For Windows" : "Almost here";
+  const downloads = await getDesktopDownloads();
+  const { available, upcoming } = desktopSystems(downloads);
+  const desktopStatus = available ? `For ${available}` : "Almost here";
+  const desktopText = `The same coding agent in its own window${available ? ` on ${available}` : ""}, with no terminal needed.${upcoming ? ` Coming soon for ${upcoming}.` : ""}`;
   return (
     <>
       <section className="overflow-x-clip py-14 lg:pt-20 lg:pb-[120px]">
@@ -64,18 +65,11 @@ export default async function HomePage() {
             <p className="mt-6 max-w-2xl text-lead text-pretty text-muted">
               HieriesCode reads your project, edits files and runs commands. It asks before the risky ones, and you can undo any reply&apos;s edits.
             </p>
-            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-              {download ? <ButtonLink href={download.url} size="lg"><Download size={20} aria-hidden="true" /> Download for Windows</ButtonLink> : null}
-              <ButtonLink href="/docs/install" size="lg" variant={download ? "secondary" : "primary"}>Install the CLI</ButtonLink>
-              {download ? null : <ButtonLink href="/desktop" size="lg" variant="secondary">About the desktop app</ButtonLink>}
+            <div className="mt-9">
+              {available
+                ? <DownloadButtons downloads={downloads} size="lg" notes center><ButtonLink href="/docs/install" size="lg" variant="secondary">Install the CLI</ButtonLink></DownloadButtons>
+                : <div className="flex flex-wrap items-center justify-center gap-4"><ButtonLink href="/docs/install" size="lg">Install the CLI</ButtonLink><ButtonLink href="/desktop" size="lg" variant="secondary">About the desktop app</ButtonLink></div>}
             </div>
-            {release && download ? (
-              <div className="mt-6 flex flex-col items-center gap-2 text-label font-medium text-pretty text-muted">
-                <ArrowLink href="/changelog#desktop">v{release.version} · what&apos;s new</ArrowLink>
-                <p>Windows 10 / 11 x64 · {download.megabytes} MB · free</p>
-                <p>Windows may warn about an unknown publisher. <Link href="/desktop#windows-warning" className="underline underline-offset-2 hover:text-ink">Why, and what to do</Link></p>
-              </div>
-            ) : null}
           </div>
           <div className="mt-14 lg:mt-20">
             <HeroVisual labels={[
@@ -142,7 +136,7 @@ export default async function HomePage() {
             <RevealItem key={w.title} className="flex *:w-full"><article className={`${cardClass} flex flex-col gap-4`}>
               <div className="flex items-center justify-between"><IconTile icon={w.icon} /><Pill>{w.badge ?? desktopStatus}</Pill></div>
               <h3 className="font-display text-title font-semibold">{w.title}</h3>
-              <p className="text-body text-pretty text-muted">{w.text}</p>
+              <p className="text-body text-pretty text-muted">{w.text ?? desktopText}</p>
               <ArrowLink href={w.href} className="mt-auto pt-2">{w.link}</ArrowLink>
             </article></RevealItem>
           ))}
@@ -211,14 +205,15 @@ export default async function HomePage() {
         <Reveal className="mx-auto mb-12 flex max-w-2xl flex-col items-center gap-4 text-center">
           <div className="flex items-center gap-3"><Eyebrow>HieriesCode app</Eyebrow><Pill>{desktopStatus}</Pill></div>
           <h2 className="font-display text-headline-sm font-bold lg:text-headline">The same agent, in a calm app.</h2>
-          <p className="text-lead text-pretty text-muted">Not a terminal person? The desktop app gives you the same agent in a bright, focused window: conversations on the left, changes and to-dos on the right.{release ? "" : " Version 1.0 for Windows is in its final checks."}</p>
+          <p className="text-lead text-pretty text-muted">Not a terminal person? The desktop app gives you the same agent in a bright, focused window: conversations on the left, changes and to-dos on the right.{available ? "" : " It is in its final checks."}</p>
         </Reveal>
         <Reveal effect="zoom" className="mx-auto max-w-4xl">
           <WindowFrame src="app-home" title="HieriesCode" sizes="(min-width: 960px) 896px, 100vw" className="shadow-lg" alt="The HieriesCode start screen with saved conversations on the left and a box to describe the next task." />
         </Reveal>
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          {download ? <ButtonLink href={download.url}><Download size={18} aria-hidden="true" /> Download for Windows</ButtonLink> : null}
-          <ButtonLink href="/desktop" variant={download ? "secondary" : "primary"}>About the desktop app</ButtonLink>
+        <div className="mt-10 flex justify-center">
+          {available
+            ? <DownloadButtons downloads={downloads} center><ButtonLink href="/desktop" variant="secondary">About the desktop app</ButtonLink></DownloadButtons>
+            : <ButtonLink href="/desktop">About the desktop app</ButtonLink>}
         </div>
       </Section>
 
@@ -267,7 +262,7 @@ export default async function HomePage() {
       <Section id="faq" className="defer-paint">
         <div className="max-w-3xl">
           <SectionHeading eyebrow="FAQ" title="Questions people ask first." />
-          <Faq items={topFaq} openFirst />
+          <Faq items={topFaq(downloads)} openFirst />
           <ArrowLink href="/faq" className="mt-8">See all questions</ArrowLink>
         </div>
       </Section>
