@@ -15,7 +15,7 @@ const pages = {
   cli: { path: "/cli", title: "CLI: a coding agent in your terminal", description: "Install the HieriesChat CLI with one command. Use it in your terminal, in your browser with h-chat web, in scripts, from code or in your editor." },
   chat: { path: "/chat", title: "H-chat on the web: chat, research and documents", description: "H-chat is the hosted web chat from HieriesTech. Ask questions, research topics, read documents and create Word or PDF files in your browser." },
   desktop: { path: "/desktop", title: "Desktop app for Windows", description: "HieriesCode for Windows: the coding agent in its own window, with no terminal and no required API key. See its status and how to get it." },
-  safety: { path: "/safety", title: "Safety: what is protected and what isn't", description: "How HieriesCode protects your project, .env files and API keys, when it asks first, and the limits you should know about." },
+  safety: { path: "/safety", title: "Safety: what is protected and when it asks", description: "How HieriesCode protects your project, .env files and API keys, and when it asks first." },
   faq: { path: "/faq", title: "Frequently asked questions", description: "Answers about HieriesCode: cost, models, privacy, supported systems, undo, the hosted H-chat and the desktop app." },
   changelog: { path: "/changelog", title: "Changelog", description: "What is new in each release of HieriesCode for Windows, the HieriesChat CLI and the browser app that comes with it." },
   privacy: { path: "/privacy", title: "Privacy", description: "What this website collects (no analytics, no cookies), and how data is handled by the CLI, HieriesCode for Windows and the hosted H-chat." },
