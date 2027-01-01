@@ -13,7 +13,7 @@ export const site = {
   name: "HieriesCode",
   company: "HieriesTech",
   url: resolveSiteUrl(),
-  tagline: "An AI coding agent that asks before it acts.",
+  tagline: "Your personal coding agent, building the world with you.",
   description:
     "HieriesCode is an AI coding agent for Windows, your terminal and your browser. It reads your project, edits files and asks before risky commands.",
   /** Preview deployments must stay out of search results. */
