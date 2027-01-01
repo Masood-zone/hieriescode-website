@@ -1,7 +1,7 @@
 import { AppWindow, Download, Laptop, SquareTerminal } from "lucide-react";
-import Link from "next/link";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { Split } from "@/components/marketing/blocks";
+import { WindowsGuide } from "@/components/marketing/windows-guide";
 import { ArrowLink, ButtonLink } from "@/components/ui/button-link";
 import { InlineCommand } from "@/components/ui/command";
 import { GithubIcon } from "@/components/ui/icons";
@@ -14,8 +14,6 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { links } from "@/lib/site";
 
 export const metadata = pageMetadata(routes.desktop);
-
-const a = "text-gold-text underline underline-offset-2";
 
 const highlights = [
   { title: "No terminal, no required key", text: "Pick a folder and a model in the window. A model on your own computer, through Ollama or LM Studio, needs no account. Online providers are optional." },
@@ -69,18 +67,7 @@ export default async function DesktopPage() {
       </Container>
       {release?.download ? (
         <Container className="pb-16 lg:pb-24">
-          <section id="windows-warning" className="mx-auto max-w-2xl rounded-lg border border-line bg-surface p-6 lg:p-8">
-            <h2 className="mb-3 font-display text-title font-semibold">If Windows shows a warning</h2>
-            <div className="flex flex-col gap-4 text-body text-pretty text-muted">
-              <p>The installer isn&apos;t code-signed yet, so Windows can&apos;t confirm who made it and may say &quot;Windows protected your PC&quot;.</p>
-              <ol className="list-decimal space-y-2 pl-5">
-                <li>Check that you downloaded it from this page or from our <a href={release.url} rel="noopener" className={a}>GitHub release</a>.</li>
-                <li>To be sure it is the same file, run this in PowerShell, in your Downloads folder, and compare the result with SHA256SUMS.txt on the release page:</li>
-              </ol>
-              <InlineCommand command={`Get-FileHash HieriesCode-Setup-${release.version}-x64.exe`} />
-              <p>If they match, choose More info, then Run anyway. If Windows gives you no such choice, Smart App Control or your organization is blocking unsigned apps. Leave that protection on and <Link href="/docs/install" className={a}>use the CLI</Link> until the Store version is out.</p>
-            </div>
-          </section>
+          <WindowsGuide release={release} />
         </Container>
       ) : null}
       <Section tone="ivory">

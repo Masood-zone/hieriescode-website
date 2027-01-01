@@ -10,7 +10,7 @@ export interface Route {
 
 /** Marketing pages. With the docs list, this is the single source for metadata, sitemap, social images and llms.txt. */
 const pages = {
-  home: { path: "/", title: `${site.name}: an AI coding agent that asks before it acts`, description: site.description },
+  home: { path: "/", title: `${site.name}: your personal coding agent, building the world with you`, description: site.description },
   features: { path: "/features", title: "Features", description: "What HieriesCode can do: read, edit and run code, ask before risky commands, plan first, undo changes, and work with the model you choose." },
   cli: { path: "/cli", title: "CLI: a coding agent in your terminal", description: "Install the HieriesChat CLI with one command. Use it in your terminal, in your browser with h-chat web, in scripts, from code or in your editor." },
   chat: { path: "/chat", title: "H-chat on the web: chat, research and documents", description: "H-chat is the hosted web chat from HieriesTech. Ask questions, research topics, read documents and create Word or PDF files in your browser." },
