@@ -60,7 +60,7 @@ export default async function HomePage() {
         <Container>
           <div className="mx-auto flex max-w-4xl animate-float-in flex-col items-center text-center">
             <p className="rounded-full border border-line bg-surface px-4 py-2 text-label font-medium text-pretty text-muted">AI coding agent for Windows, macOS and Linux · open source</p>
-            <h1 className="mt-7 font-display text-display-sm font-bold text-balance lg:text-display">An AI coding agent that <span className="text-gold-text">asks before it acts.</span></h1>
+            <h1 className="mt-7 font-display text-display-sm font-bold text-balance lg:text-display">Your personal coding agent, <span className="text-gold-text">building the world with you.</span></h1>
             <p className="mt-6 max-w-2xl text-lead text-pretty text-muted">
               HieriesCode reads your project, edits files and runs commands. It asks before the risky ones, and you can undo any reply&apos;s edits.
             </p>
