@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Container, PageHero } from "@/components/ui/primitives";
@@ -14,6 +15,7 @@ const sections: { title: string; body: ReactNode }[] = [
   { title: "Use a model on your computer", body: <><p>You don&apos;t need an account or an API key for this.</p><ol className="list-decimal space-y-2 pl-5"><li>Install {out("https://ollama.com/download", "Ollama")} or {out("https://lmstudio.ai/download", "LM Studio")} and start it.</li><li>Download a model in it that can use tools. The agent can&apos;t edit files or run commands without that.</li><li>In that app, set the context length to 32K or more, so the model can see enough of your project.</li><li>In HieriesCode, open Choose a model, press Look again and pick it.</li></ol><p>Local models are slower and make more mistakes than large online ones. How well they do depends on your computer.</p></> },
   { title: "Use an online model", body: <p>Sign in with OpenRouter from Choose a model, or add an API key from another provider in Settings &gt; Models &amp; providers. Providers may charge you for what you use.</p> },
   { title: "The app is still running after I closed it", body: <p>It stays in the notification area so that running replies can finish. Right-click its icon and choose Quit, or turn this off in Settings &gt; General.</p> },
+  { title: "Update the app", body: <p>The Microsoft Store updates its own version for you. If you used the installer from our website, the app tells you when there is a new version; download it and run it over the old one. Your conversations and settings stay. See <Link href="/changelog#desktop" className={a}>what changed</Link>.</p> },
   { title: "Undo what the agent changed", body: <p>Press Esc twice in an empty message box to put files back as they were before a message. Changes made by commands aren&apos;t covered, so keep your work in git.</p> },
   { title: "Report a reply or a bug", body: <p>Use Report under any reply for something harmful, unsafe or wrong. For bugs, open an issue on {out(`${links.github}/issues`, "GitHub")} with your version from Settings &gt; General. Issues are public, so leave out private code and keys.</p> },
 ];

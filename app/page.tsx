@@ -8,6 +8,7 @@ import { Cmd, CommandBlock, InlineCommand, Out, Terminal } from "@/components/ui
 import { Faq } from "@/components/ui/faq";
 import { cardClass, Container, Eyebrow, IconTile, InlineCode, Pill, Section, SectionHeading } from "@/components/ui/primitives";
 import { WindowFrame } from "@/components/ui/window-frame";
+import { getDesktopDownload } from "@/lib/releases";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
 import { install, links } from "@/lib/site";
@@ -23,7 +24,7 @@ const problems = [
 const ways = [
   { icon: SquareTerminal, badge: "Available now", title: "CLI and h-chat web", text: "The coding agent, on your computer. Use it in your terminal, or run h-chat web to use it in your browser. It works on your project files.", href: "/cli", link: "About the CLI" },
   { icon: Globe, badge: "Available now", title: "H-chat on the web", text: "A separate hosted chat for questions, research and documents. Nothing to install. Sign up and start. It does not touch your project.", href: "/chat", link: "About H-chat" },
-  { icon: Monitor, badge: "Coming soon", title: "Desktop app", text: "The same coding agent in its own window, for Windows, macOS and Linux. No terminal needed.", href: "/desktop", link: "About the desktop app" },
+  { icon: Monitor, badge: null, title: "Desktop app", text: "The same coding agent in its own window on Windows, with no terminal needed. macOS and Linux are planned.", href: "/desktop", link: "About the desktop app" },
 ];
 
 const steps = [
@@ -48,7 +49,9 @@ const safety = [
   { icon: Monitor, title: "CLI conversations stay local", text: "The CLI and h-chat web save them on your computer, not on our servers." },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const release = await getDesktopDownload();
+  const desktopStatus = release ? "For Windows" : "Almost here";
   return (
     <>
       <section className="overflow-x-clip py-16 lg:py-[120px]">
@@ -61,7 +64,7 @@ export default function HomePage() {
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <ButtonLink href="/docs/install">Install the CLI</ButtonLink>
-                <ButtonLink href="/desktop" variant="secondary">Desktop app <Pill>Coming soon</Pill></ButtonLink>
+                <ButtonLink href="/desktop" variant="secondary">Desktop app <Pill>{desktopStatus}</Pill></ButtonLink>
               </div>
               <div className="flex w-full flex-col gap-2">
                 <CommandBlock command={install.npm} />
@@ -130,7 +133,7 @@ export default function HomePage() {
         <RevealGroup className="grid gap-6 lg:grid-cols-3">
           {ways.map((w) => (
             <RevealItem key={w.title} className="flex *:w-full"><article className={`${cardClass} flex flex-col gap-4`}>
-              <div className="flex items-center justify-between"><IconTile icon={w.icon} /><Pill>{w.badge}</Pill></div>
+              <div className="flex items-center justify-between"><IconTile icon={w.icon} /><Pill>{w.badge ?? desktopStatus}</Pill></div>
               <h3 className="font-display text-title font-semibold">{w.title}</h3>
               <p className="text-body text-pretty text-muted">{w.text}</p>
               <ArrowLink href={w.href} className="mt-auto pt-2">{w.link}</ArrowLink>
@@ -199,15 +202,15 @@ export default function HomePage() {
 
       <Section id="desktop" tone="ivory" className="defer-paint">
         <Reveal className="mx-auto mb-12 flex max-w-2xl flex-col items-center gap-4 text-center">
-          <div className="flex items-center gap-3"><Eyebrow>HieriesCode app</Eyebrow><Pill>Coming soon</Pill></div>
+          <div className="flex items-center gap-3"><Eyebrow>HieriesCode app</Eyebrow><Pill>{desktopStatus}</Pill></div>
           <h2 className="font-display text-headline-sm font-bold lg:text-headline">The same agent, in a calm app.</h2>
-          <p className="text-lead text-pretty text-muted">Not a terminal person? The desktop app will give you the same agent in a bright, focused window: conversations on the left, changes and to-dos on the right.</p>
+          <p className="text-lead text-pretty text-muted">Not a terminal person? The desktop app gives you the same agent in a bright, focused window: conversations on the left, changes and to-dos on the right.{release ? "" : " Version 1.0 for Windows is in its final checks."}</p>
         </Reveal>
         <Reveal effect="zoom" className="mx-auto max-w-4xl">
           <WindowFrame src="app-home" title="HieriesCode" sizes="(min-width: 960px) 896px, 100vw" className="shadow-lg" alt="The HieriesCode start screen with saved conversations on the left and a box to describe the next task." />
         </Reveal>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <ButtonLink href="/desktop">See what&apos;s coming</ButtonLink>
+          <ButtonLink href="/desktop">{release ? "Get it for Windows" : "About the desktop app"}</ButtonLink>
           <ButtonLink href={links.github} variant="secondary">Follow on GitHub</ButtonLink>
         </div>
       </Section>

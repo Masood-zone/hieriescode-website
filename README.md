@@ -2,9 +2,9 @@
 
 **Live site:** https://hieriescodesite.vercel.app
 
-The official website and documentation for [HieriesCode](https://github.com/Masood-zone/HieriesCode): the HieriesChat CLI, the hosted H-chat and the upcoming desktop app.
+The official website and documentation for [HieriesCode](https://github.com/Masood-zone/HieriesCode): the HieriesChat CLI, the hosted H-chat and HieriesCode for Windows.
 
-Built with Next.js (App Router), TypeScript, Tailwind CSS v4 and MDX. Every page is static.
+Built with Next.js (App Router), TypeScript, Tailwind CSS v4 and MDX. Every page is static; the ones that show desktop releases refresh themselves every 10 minutes.
 
 ## Run it
 
@@ -29,7 +29,8 @@ pnpm dev
 | `lib/site.ts` | Name, address, external links and the install command |
 | `lib/routes.ts` | Title and description of every page |
 | `lib/docs.ts` | Docs pages, their order and descriptions |
-| `lib/changelog.ts` | Releases, copied from the CLI's `web/src/changelog.ts` |
+| `lib/changelog.ts` | CLI releases, copied from the CLI's `web/src/changelog.ts` |
+| `lib/releases.ts` | Desktop releases, read from GitHub Releases (tags `desktop-v1.2.3`) |
 | `content/docs/` | The docs, one MDX file per page |
 | `components/` | `ui`, `layout`, `marketing`, `docs` and `motion` (animation) components |
 | `public/screenshots/` | App pictures, ready-made at three widths |

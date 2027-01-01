@@ -7,37 +7,67 @@ import { GithubIcon } from "@/components/ui/icons";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Container, InlineCode, PageHero, Section } from "@/components/ui/primitives";
 import { WindowFrame } from "@/components/ui/window-frame";
+import { getDesktopDownload } from "@/lib/releases";
 import { routes } from "@/lib/routes";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { links } from "@/lib/site";
 
 export const metadata = pageMetadata(routes.desktop);
 
-const platforms = [{ icon: AppWindow, name: "Windows" }, { icon: Laptop, name: "macOS" }, { icon: SquareTerminal, name: "Linux" }];
+const highlights = [
+  { title: "No terminal, no required key", text: "Pick a folder and a model in the window. A model on your own computer, through Ollama or LM Studio, needs no account. Online providers are optional." },
+  { title: "Keeps working when you close it", text: "Running replies continue in the notification area. Windows tells you when one finishes or needs your approval." },
+  { title: "Asks before anything goes online", text: "Nothing is sent to an online provider until you agree. Keys you add are encrypted with your Windows account." },
+];
 
-export default function DesktopPage() {
+export default async function DesktopPage() {
+  const release = await getDesktopDownload();
+  const platforms = [
+    { icon: AppWindow, name: "Windows", status: release ? "Available now" : "Version 1.0 in final checks" },
+    { icon: Laptop, name: "macOS", status: "Planned" },
+    { icon: SquareTerminal, name: "Linux", status: "Planned" },
+  ];
+
   return (
     <>
-      <PageHero eyebrow="Desktop app · Coming soon" title="The same agent, in a calm app." actions={<><ButtonLink href={links.github}><GithubIcon size={18} /> Follow on GitHub</ButtonLink><ButtonLink href="/cli#web" variant="secondary">Use it in your browser today</ButtonLink></>}>
-        We are working on a HieriesCode app with its own window, so you won&apos;t need a terminal. It isn&apos;t ready to download yet and there is no release date. Follow the repository on GitHub to hear when it ships.
+      <PageHero eyebrow={release ? "Desktop app · Windows" : "Desktop app · Almost here"} title="The same agent, in a calm app." actions={release?.download
+        ? <><ButtonLink href={release.download.url}><AppWindow size={18} aria-hidden="true" /> Download for Windows</ButtonLink><ButtonLink href="/changelog#desktop" variant="secondary">What&apos;s new in {release.version}</ButtonLink></>
+        : <><ButtonLink href={links.github}><GithubIcon size={18} /> Follow on GitHub</ButtonLink><ButtonLink href="/cli#web" variant="secondary">Use it in your browser today</ButtonLink></>}>
+        {release
+          ? "HieriesCode for Windows is the coding agent in its own window. Open a project folder, say what you want, and review each change."
+          : "HieriesCode for Windows is built and in its final checks. Version 1.0 will come out on GitHub, with the download on this page. We are also preparing it for the Microsoft Store."}
       </PageHero>
       <Container className="pb-16 lg:pb-24">
+        {release?.download ? (
+          <p className="-mt-8 mb-12 max-w-2xl text-body text-pretty text-muted lg:-mt-14">
+            Version {release.version}, {release.download.megabytes} MB, for 64-bit Windows 10 (version 1809) or newer. The installer isn&apos;t code-signed yet, so Windows may warn about an unknown publisher. You can check the file against the SHA-256 on its <a href={release.url} rel="noopener" className="text-gold-text underline underline-offset-2">release page</a>.
+          </p>
+        ) : null}
         <WindowFrame src="app-home" title="HieriesCode" priority sizes="(min-width: 1200px) 1152px, 100vw" className="shadow-lg" alt="A preview of HieriesCode: conversations on the left and a box to describe the next task." />
-        <p className="mt-4 text-center text-label font-medium text-muted">Design preview. The finished app may look different.</p>
-        <h2 className="mt-14 mb-6 text-center font-display text-title font-semibold">Planned for</h2>
+        <p className="mt-4 text-center text-label font-medium text-muted">Design preview. The app may look a little different.</p>
+        <h2 className="sr-only">What it does</h2>
+        <RevealGroup as="ul" className="mt-14 grid gap-8 md:grid-cols-3">
+          {highlights.map(({ title, text }) => (
+            <RevealItem as="li" key={title} className="border-t border-line pt-5">
+              <h3 className="mb-2 font-display text-title font-semibold">{title}</h3>
+              <p className="text-body text-pretty text-muted">{text}</p>
+            </RevealItem>
+          ))}
+        </RevealGroup>
+        <h2 className="mt-14 mb-6 text-center font-display text-title font-semibold">Where it runs</h2>
         <RevealGroup as="ul" className="mx-auto grid max-w-2xl gap-4 sm:grid-cols-3">
-          {platforms.map(({ icon: Icon, name }) => (
-            <RevealItem as="li" key={name} className="flex flex-col items-center gap-1.5 rounded-lg border border-line bg-surface p-6">
+          {platforms.map(({ icon: Icon, name, status }) => (
+            <RevealItem as="li" key={name} className="flex flex-col items-center gap-1.5 rounded-lg border border-line bg-surface p-6 text-center">
               <Icon size={22} strokeWidth={1.5} className="text-gold" aria-hidden="true" />
               <span className="font-display text-title font-semibold">{name}</span>
-              <span className="text-label font-medium text-muted">Coming soon</span>
+              <span className="text-label font-medium text-muted">{status}</span>
             </RevealItem>
           ))}
         </RevealGroup>
       </Container>
       <Section tone="ivory">
-        <Split eyebrow="Available today" title="You can have most of this now." media={<WindowFrame src="changes" title="h-chat web" alt="HieriesCode showing edited files as diffs beside the conversation." />}>
-          <p><InlineCode>h-chat web</InlineCode> opens HieriesCode in your browser, with conversations, diffs, plans and approval prompts. You need the terminal only to install and start it.</p>
+        <Split eyebrow="On any system" title="Prefer your browser?" media={<WindowFrame src="changes" title="h-chat web" alt="HieriesCode showing edited files as diffs beside the conversation." />}>
+          <p><InlineCode>h-chat web</InlineCode> opens the same agent in your browser on Windows, macOS and Linux, with conversations, diffs, plans and approval prompts. You need the terminal only to install and start it.</p>
           <InlineCommand command="h-chat web" />
           <ArrowLink href="/docs/install">Install the CLI</ArrowLink>
         </Split>
