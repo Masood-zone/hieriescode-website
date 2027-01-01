@@ -5,9 +5,9 @@ import * as m from "motion/react-m";
 import { type ReactNode, useRef } from "react";
 
 const chips = [
-  { at: "sm:-top-2 sm:right-4 lg:-right-3", delay: 0.35 },
-  { at: "sm:top-1/2 sm:-left-2 lg:-left-6", delay: 0.6 },
-  { at: "sm:right-8 sm:-bottom-2", delay: 0.85 },
+  { at: "sm:-top-4 sm:right-6 xl:-right-6", delay: 0.35 },
+  { at: "sm:top-[62%] sm:-left-2 xl:-left-10", delay: 0.6 },
+  { at: "sm:right-10 sm:-bottom-4", delay: 0.85 },
 ];
 
 /** The home page picture: the chips pop in, and the layers drift apart as you scroll. */
@@ -20,7 +20,7 @@ export function HeroVisual({ children, labels }: { children: ReactNode; labels: 
   const chipsY = useTransform(progress, [0, 1], [0, reduced ? 0 : -28]);
 
   return (
-    <div ref={ref} className="relative min-w-0 py-4 lg:col-span-7 lg:pl-6">
+    <div ref={ref} className="relative mx-auto w-full max-w-5xl">
       <div className="hero-glow pointer-events-none absolute inset-0 lg:-inset-8" aria-hidden="true" />
       <m.div style={{ y: windowY }} className="relative"><div className="animate-float-in">{children}</div></m.div>
       <m.div style={{ y: chipsY }} className="mt-4 flex flex-wrap gap-2 sm:pointer-events-none sm:absolute sm:inset-0 sm:mt-0">

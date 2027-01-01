@@ -7,7 +7,7 @@ const variants = {
   gold: "bg-halo text-navy hover:opacity-90",
   onDark: "border border-ivory/30 text-ivory hover:border-gold",
 };
-const sizes = { sm: "px-4 py-2 min-h-9", md: "px-5 py-3 min-h-11" };
+const sizes = { sm: "px-4 py-2 min-h-9", md: "px-5 py-3 min-h-11", lg: "px-7 py-4 min-h-14" };
 
 export function ButtonLink({
   href, children, variant = "primary", size = "md", className = "",
