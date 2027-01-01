@@ -1,17 +1,18 @@
-import { ArrowLeftRight, BookOpen, Check, Code, Cpu, MessagesSquare, EyeOff, Folder, Globe, KeyRound, ListChecks, Lock, Monitor, ShieldCheck, SquareTerminal, Undo2 } from "lucide-react";
+import { ArrowLeftRight, BookOpen, Check, Code, Cpu, Download, MessagesSquare, EyeOff, Folder, Globe, KeyRound, ListChecks, Lock, Monitor, ShieldCheck, SquareTerminal, Undo2 } from "lucide-react";
+import Link from "next/link";
 import { HeroVisual } from "@/components/motion/hero-visual";
 import { Reveal, RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { FinalCta, Split, StatusChip } from "@/components/marketing/blocks";
 import { topFaq } from "@/components/marketing/faq-items";
 import { ArrowLink, ButtonLink } from "@/components/ui/button-link";
-import { Cmd, CommandBlock, InlineCommand, Out, Terminal } from "@/components/ui/command";
+import { Cmd, InlineCommand, Out, Terminal } from "@/components/ui/command";
 import { Faq } from "@/components/ui/faq";
 import { cardClass, Container, Eyebrow, IconTile, InlineCode, Pill, Section, SectionHeading } from "@/components/ui/primitives";
-import { WindowFrame } from "@/components/ui/window-frame";
+import { AppScreenshot, WindowFrame } from "@/components/ui/window-frame";
 import { getDesktopDownload } from "@/lib/releases";
 import { routes } from "@/lib/routes";
 import { pageMetadata } from "@/lib/seo";
-import { install, links } from "@/lib/site";
+import { install } from "@/lib/site";
 
 export const metadata = pageMetadata(routes.home);
 
@@ -51,32 +52,38 @@ const safety = [
 
 export default async function HomePage() {
   const release = await getDesktopDownload();
+  const download = release?.download;
   const desktopStatus = release ? "For Windows" : "Almost here";
   return (
     <>
-      <section className="overflow-x-clip py-16 lg:py-[120px]">
+      <section className="overflow-x-clip py-14 lg:pt-20 lg:pb-[120px]">
         <Container>
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="flex min-w-0 animate-float-in flex-col items-start gap-6 lg:col-span-5">
-              <h1 className="font-display text-display-sm font-bold text-balance lg:text-display">An AI coding agent that asks before it acts.</h1>
-              <p className="text-lead text-pretty text-muted">
-                HieriesCode reads your project, edits files, runs commands and searches the web, from your terminal or your browser. It runs on NVIDIA models with your own key, or on the provider you choose. It asks before risky commands, and you can undo any reply&apos;s edits.
-              </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <ButtonLink href="/docs/install">Install the CLI</ButtonLink>
-                <ButtonLink href="/desktop" variant="secondary">Desktop app <Pill>{desktopStatus}</Pill></ButtonLink>
-              </div>
-              <div className="flex w-full flex-col gap-2">
-                <CommandBlock command={install.npm} />
-                <p className="text-label font-medium text-muted">Needs Node.js 20.12 or newer.</p>
-              </div>
+          <div className="mx-auto flex max-w-4xl animate-float-in flex-col items-center text-center">
+            <p className="rounded-full border border-line bg-surface px-4 py-2 text-label font-medium text-pretty text-muted">AI coding agent for Windows, macOS and Linux · open source</p>
+            <h1 className="mt-7 font-display text-display-sm font-bold text-balance lg:text-display">An AI coding agent that <span className="text-gold-text">asks before it acts.</span></h1>
+            <p className="mt-6 max-w-2xl text-lead text-pretty text-muted">
+              HieriesCode reads your project, edits files and runs commands. It asks before the risky ones, and you can undo any reply&apos;s edits.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+              {download ? <ButtonLink href={download.url} size="lg"><Download size={20} aria-hidden="true" /> Download for Windows</ButtonLink> : null}
+              <ButtonLink href="/docs/install" size="lg" variant={download ? "secondary" : "primary"}>Install the CLI</ButtonLink>
+              {download ? null : <ButtonLink href="/desktop" size="lg" variant="secondary">About the desktop app</ButtonLink>}
             </div>
+            {release && download ? (
+              <div className="mt-6 flex flex-col items-center gap-2 text-label font-medium text-pretty text-muted">
+                <ArrowLink href="/changelog#desktop">v{release.version} · what&apos;s new</ArrowLink>
+                <p>Windows 10 / 11 x64 · {download.megabytes} MB · free</p>
+                <p>Windows may warn about an unknown publisher. <Link href="/desktop#windows-warning" className="underline underline-offset-2 hover:text-ink">Why, and what to do</Link></p>
+              </div>
+            ) : null}
+          </div>
+          <div className="mt-14 lg:mt-20">
             <HeroVisual labels={[
-              <StatusChip key="edit" dot="success" className="sm:shadow-md">Edited src/app.js +12 −3</StatusChip>,
+              <StatusChip key="edit" dot="success" className="sm:shadow-md">Edited src/server.js +3 −2</StatusChip>,
               <StatusChip key="ask" dot="gold" className="sm:shadow-md">Asked before running git push</StatusChip>,
               <StatusChip key="plan" dot="plan" className="sm:shadow-md">Plan approved</StatusChip>,
             ]}>
-              <WindowFrame src="session" title="HieriesCode" priority className="shadow-lg" alt="HieriesCode working on a login rate limiter, with a task checklist and the files it has read." />
+              <AppScreenshot className="shadow-lg" sizes="(min-width: 1072px) 1024px, 100vw" alt="HieriesCode for Windows after limiting login attempts in a project, showing the edited file as a diff." />
             </HeroVisual>
           </div>
           <p className="mt-16 border-t border-line pt-6 text-center text-label font-medium text-pretty text-muted">
@@ -210,8 +217,8 @@ export default async function HomePage() {
           <WindowFrame src="app-home" title="HieriesCode" sizes="(min-width: 960px) 896px, 100vw" className="shadow-lg" alt="The HieriesCode start screen with saved conversations on the left and a box to describe the next task." />
         </Reveal>
         <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <ButtonLink href="/desktop">{release ? "Get it for Windows" : "About the desktop app"}</ButtonLink>
-          <ButtonLink href={links.github} variant="secondary">Follow on GitHub</ButtonLink>
+          {download ? <ButtonLink href={download.url}><Download size={18} aria-hidden="true" /> Download for Windows</ButtonLink> : null}
+          <ButtonLink href="/desktop" variant={download ? "secondary" : "primary"}>About the desktop app</ButtonLink>
         </div>
       </Section>
 

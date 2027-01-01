@@ -66,7 +66,7 @@ export function Header() {
           <a href={links.github} aria-label="HieriesCode on GitHub" rel="noopener" className="flex size-10 items-center justify-center rounded-control text-muted hover:bg-surface-alt hover:text-ink">
             <GithubIcon />
           </a>
-          <ButtonLink href="/docs/install" size="sm" className="ml-2">Install</ButtonLink>
+          <ButtonLink href="/desktop" size="sm" className="ml-2">Download</ButtonLink>
         </div>
         <div className="flex items-center gap-2 lg:hidden">
         <ThemeToggle className="size-11" />
@@ -94,7 +94,7 @@ export function Header() {
         </nav>
         <div className="mt-3 flex items-center justify-between border-t border-line pt-4">
           <a href={links.github} rel="noopener" className="inline-flex min-h-11 items-center gap-2 text-label font-medium text-muted"><GithubIcon size={18} /> GitHub</a>
-          <ButtonLink href="/docs/install">Install</ButtonLink>
+          <ButtonLink href="/desktop">Download</ButtonLink>
         </div>
       </div>
       </m.div>

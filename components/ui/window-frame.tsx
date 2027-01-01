@@ -3,6 +3,18 @@ import { preload } from "react-dom";
 const WIDTHS = [828, 1440, 2560];
 export type Screenshot = "app-home" | "changes" | "permission" | "plan" | "session";
 
+/** The real Windows app, in the visitor's theme. It has its own title bar, so nothing is drawn around it. Lazy, so only the visible one loads. */
+export function AppScreenshot({ alt, sizes, className = "" }: { alt: string; sizes: string; className?: string }) {
+  return (
+    <div className={`overflow-hidden rounded-lg border border-line bg-surface ${className}`}>
+      {(["light", "dark"] as const).map((theme) => (
+        // eslint-disable-next-line @next/next/no-img-element -- already resized and compressed
+        <img key={theme} src={`/screenshots/windows-${theme}-1440.webp`} srcSet={[828, 1440, 2160].map((w) => `/screenshots/windows-${theme}-${w}.webp ${w}w`).join(", ")} sizes={sizes} width={2160} height={1215} alt={alt} loading="lazy" decoding="async" className={`h-auto w-full ${theme === "light" ? "block dark:hidden" : "hidden dark:block"}`} />
+      ))}
+    </div>
+  );
+}
+
 /** An app screenshot in a window. The pictures are ready-made files, so nothing has to be generated on request. */
 export function WindowFrame({
   src, alt, title, priority = false, sizes = "(min-width: 1024px) 660px, 100vw", className = "shadow-md",
