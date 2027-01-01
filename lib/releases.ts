@@ -1,5 +1,27 @@
 import { links } from "./site";
 
+/** The files a desktop release can hold, with the names the app's build gives them. */
+const FILES = {
+  windows: (v: string) => `HieriesCode-Setup-${v}-x64.exe`,
+  macArm: (v: string) => `HieriesCode-${v}-arm64.dmg`,
+  macIntel: (v: string) => `HieriesCode-${v}-x64.dmg`,
+  linux: (v: string) => `HieriesCode-${v}-amd64.deb`,
+};
+type DesktopFile = keyof typeof FILES;
+
+export interface DesktopDownload {
+  /** The file's name. */
+  file: string;
+  url: string;
+  megabytes: number;
+  version: string;
+  /** The release page on GitHub. */
+  releaseUrl: string;
+}
+
+/** One entry per file. Null while no published release has it. */
+export type DesktopDownloads = Record<DesktopFile, DesktopDownload | null>;
+
 /** A published desktop release on GitHub. They are the source for the download button and the desktop changelog. */
 export interface DesktopRelease {
   version: string;
@@ -8,7 +30,7 @@ export interface DesktopRelease {
   url: string;
   summary: string;
   groups: { title: string; items: string[] }[];
-  download: { url: string; megabytes: number } | null;
+  downloads: DesktopDownloads;
 }
 
 /** How long a page may be old, in seconds. A new release shows up without deploying the site. */
@@ -51,16 +73,32 @@ export async function getDesktopReleases(): Promise<DesktopRelease[]> {
   return list.flatMap((r) => {
     const version = TAG.exec(r.tag_name)?.[1];
     if (!version || r.draft || r.prerelease) return [];
-    const setup = r.assets.find((a) => /^HieriesCode-Setup-.*-x64\.exe$/.test(a.name));
+    const releaseUrl = `${links.github}/releases/tag/${r.tag_name}`;
+    const find = (key: DesktopFile): DesktopDownload | null => {
+      const file = FILES[key](version);
+      const asset = r.assets.find((a) => a.name === file);
+      return asset ? { file, url: asset.browser_download_url, megabytes: Math.round(asset.size / 1_000_000), version, releaseUrl } : null;
+    };
     return [{
       version,
       date: r.published_at.slice(0, 10),
-      url: `${links.github}/releases/tag/${r.tag_name}`,
+      url: releaseUrl,
       ...parseNotes(r.body ?? ""),
-      download: setup ? { url: setup.browser_download_url, megabytes: Math.round(setup.size / 1_000_000) } : null,
+      downloads: { windows: find("windows"), macArm: find("macArm"), macIntel: find("macIntel"), linux: find("linux") },
     }];
-  });
+  }).sort((a, b) => b.version.localeCompare(a.version, "en", { numeric: true }));
 }
 
-/** The newest release people can download, or null before the first one. */
-export const getDesktopDownload = async () => (await getDesktopReleases()).find((r) => r.download) ?? null;
+/** For each file, the newest published release that has it. So a system keeps its download when a newer release leaves it out. */
+export async function getDesktopDownloads(): Promise<DesktopDownloads> {
+  const releases = await getDesktopReleases();
+  const newest = (key: DesktopFile) => releases.find((r) => r.downloads[key])?.downloads[key] ?? null;
+  return { windows: newest("windows"), macArm: newest("macArm"), macIntel: newest("macIntel"), linux: newest("linux") };
+}
+
+/** The systems with and without a download, as text: "Windows and macOS". Null when there are none. */
+export function desktopSystems(d: DesktopDownloads) {
+  const systems = [["Windows", d.windows], ["macOS", d.macArm ?? d.macIntel], ["Linux", d.linux]] as const;
+  const list = (ready: boolean) => new Intl.ListFormat("en-GB").format(systems.filter(([, file]) => Boolean(file) === ready).map(([name]) => name)) || null;
+  return { available: list(true), upcoming: list(false) };
+}
