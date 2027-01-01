@@ -18,7 +18,8 @@ const pages = {
   safety: { path: "/safety", title: "Safety: what is protected and what isn't", description: "How HieriesCode protects your project, .env files and API keys, when it asks first, and the limits you should know about." },
   faq: { path: "/faq", title: "Frequently asked questions", description: "Answers about HieriesCode: cost, models, privacy, supported systems, undo, the hosted H-chat and the desktop app." },
   changelog: { path: "/changelog", title: "Changelog", description: "What is new in each release of the HieriesChat CLI and the HieriesCode browser app." },
-  privacy: { path: "/privacy", title: "Privacy", description: "What this website collects (no analytics, no cookies), and how data is handled by the CLI and the hosted H-chat." },
+  privacy: { path: "/privacy", title: "Privacy", description: "What this website collects (no analytics, no cookies), and how data is handled by the CLI, HieriesCode for Windows and the hosted H-chat." },
+  support: { path: "/support", title: "Support", description: "Get help with HieriesCode for Windows and the CLI: set up a model, fix common problems, report a bug or an AI reply." },
   docs: { path: "/docs", title: "Documentation", description: "Guides and reference for the HieriesChat CLI: install, permission modes, models, skills, hooks, scripting and the Agent SDK." },
 } satisfies Record<string, Route>;
 

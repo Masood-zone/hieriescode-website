@@ -7,7 +7,7 @@ const columns = [
   { title: "Product", items: [["Features", "/features"], ["How it works", "/#how-it-works"], ["CLI", "/cli"], ["H-chat on the web", "/chat"], ["Desktop app", "/desktop"], ["Changelog", "/changelog"]] },
   { title: "Learn", items: [["Get started", "/docs/install"], ["CLI commands", "/docs/commands"], ["Skills", "/docs/skills"], ["Agent SDK", "/docs/agent-sdk"], ["FAQ", "/faq"]] },
   { title: "Guides", items: [["VS Code", "/docs/ide-integrations#vs-code"], ["JetBrains", "/docs/ide-integrations#jetbrains"], ["Using other models", "/docs/providers"], ["Writing a skill", "/docs/skills#write-your-own"], ["Hooks", "/docs/hooks"]] },
-  { title: "About", items: [[site.company, links.company], ["Safety", "/safety"], ["Privacy", "/privacy"], ["License (MIT)", links.license]] },
+  { title: "About", items: [[site.company, links.company], ["Support", "/support"], ["Safety", "/safety"], ["Privacy", "/privacy"], ["License (MIT)", links.license]] },
 ];
 
 export function Footer() {
