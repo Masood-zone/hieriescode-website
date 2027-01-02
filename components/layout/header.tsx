@@ -14,7 +14,7 @@ import { ThemeToggle } from "./theme-toggle";
 const nav = [
   { href: "/features", label: "Features" },
   { href: "/cli", label: "CLI" },
-  { href: "/chat", label: "H-chat" },
+  // { href: "/chat", label: "H-chat" },
   { href: "/desktop", label: "Desktop" },
   { href: "/docs", label: "Docs" },
   { href: "/safety", label: "Safety" },
